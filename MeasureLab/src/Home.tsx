@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Segmented } from './components/ui';
 import { EXPERIMENTS, GROUPS } from './experiments/registry';
 import { useRecords } from './hooks';
 import { useTheme } from './theme';
@@ -68,6 +69,7 @@ function HeroScope() {
 
 export default function Home() {
   const records = useRecords();
+  const [group, setGroup] = useState<string>('all');
   return (
     <div className="home" data-testid="page-home">
       <section className="hero">
@@ -115,20 +117,25 @@ export default function Home() {
         </div>
       </section>
 
-      {GROUPS.map((g) => (
-        <section key={g} className="home-group">
+      <section className="home-group">
+        <div className="home-group-head">
           <h2>
             <span className="h-bar" />
-            {g}
+            实验模块
           </h2>
-          <div className="card-grid">
-            {EXPERIMENTS.filter((e) => e.group === g).map((e, i) => (
-              <a key={e.id} className="exp-card" href={`#/${e.id}`} style={{ animationDelay: `${i * 60}ms` }} data-testid={`card-${e.id}`}>
+          <Segmented size="sm" value={group} onChange={setGroup} options={[{ value: 'all', label: '全部' }, ...GROUPS.map((g) => ({ value: g, label: g }))]} />
+        </div>
+        <div className="card-grid">
+          {EXPERIMENTS.filter((e) => group === 'all' || e.group === group).map((e, i) => (
+              <a key={e.id} className="exp-card" href={`#/${e.id}`} style={{ animationDelay: `${i * 50}ms` }} data-testid={`card-${e.id}`}>
                 <div className="exp-card-top">
                   <div className="exp-icon">
                     <Icon name={e.icon} size={22} />
                   </div>
-                  <span className="exp-code">{e.code}</span>
+                  <div className="exp-meta">
+                    <span className="exp-group">{e.group}</span>
+                    <span className="exp-code">{e.code}</span>
+                  </div>
                 </div>
                 <h3>{e.title}</h3>
                 <p>{e.summary}</p>
@@ -141,10 +148,32 @@ export default function Home() {
                   进入实验 <Icon name="chevron" size={14} />
                 </span>
               </a>
-            ))}
-          </div>
-        </section>
-      ))}
+          ))}
+        </div>
+      </section>
+
+      <section className="home-group">
+        <h2>
+          <span className="h-bar" />
+          使用流程
+        </h2>
+        <div className="flow">
+          {[
+            ['target', '选择实验', '从左侧导航或上方卡片进入实验模块'],
+            ['pid', '调节参数', '拖动滑块或直接输入数值，图表实时联动'],
+            ['book', '学习原理', '页面底部提供原理、公式、步骤与参数说明'],
+            ['save', '保存数据', '保存记录并导出 CSV，便于后续处理'],
+            ['report', '生成报告', '在数据管理页一键生成可打印实验报告'],
+          ].map(([icon, t, d], i) => (
+            <div key={t} className="flow-step">
+              <span className="flow-no">{String(i + 1).padStart(2, '0')}</span>
+              <Icon name={icon} size={20} />
+              <strong>{t}</strong>
+              <span>{d}</span>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
