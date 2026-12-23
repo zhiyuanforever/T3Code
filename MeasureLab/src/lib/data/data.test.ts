@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { generateReportHTML, niceTicks, seriesToSvg, defaultReportMeta, escapeHtml } from './report';
+import { generateReportHTML, niceTicks, seriesToSvg, defaultReportMeta, escapeHtml, localDate } from './report';
+import { sanitizeFilename } from './csv';
 import { saveRecord, loadRecords, deleteRecord, decimateSeries, clearRecords, __resetRecordCache, importRecords } from './store';
 
 // 内存版 localStorage
@@ -73,5 +74,11 @@ describe('报告生成', () => {
     expect(html).toContain('系统稳定');
     expect(html).not.toContain('<b>测试</b>');
     expect(html).toContain(escapeHtml('<b>测试</b>'));
+  });
+
+  it('文件名清理与本地日期格式化', () => {
+    expect(sanitizeFilename('RLC/串联:测试*?.csv')).toBe('RLC_串联_测试_.csv');
+    expect(sanitizeFilename('...hidden')).toBe('_hidden');
+    expect(localDate(new Date(2026, 0, 5))).toBe('2026-01-05');
   });
 });

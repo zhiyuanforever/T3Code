@@ -83,7 +83,13 @@ export function PendulumScene({ viewRef, palette, height = 440 }: { viewRef: Ref
 
   useEffect(() => {
     const host = hostRef.current!;
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    } catch {
+      host.innerHTML = '<div style="display:grid;place-items:center;height:100%;color:var(--text-dim);font-size:13px;padding:24px;text-align:center">当前环境未启用 WebGL，无法渲染三维场景；右侧实时数值仿真与图表仍可正常使用。</div>';
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;

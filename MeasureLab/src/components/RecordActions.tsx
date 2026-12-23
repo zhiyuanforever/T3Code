@@ -55,7 +55,14 @@ export function RecordActions({
         <span>保存记录</span>
       </button>
       {open && (
-        <div className="popover" role="dialog" aria-label="保存实验记录">
+        <div
+          className="popover"
+          role="dialog"
+          aria-label="保存实验记录"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setOpen(false);
+          }}
+        >
           <div className="popover-title">保存实验记录</div>
           <label className="field">
             <span>记录名称</span>

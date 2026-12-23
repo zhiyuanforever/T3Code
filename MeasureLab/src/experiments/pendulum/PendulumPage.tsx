@@ -437,10 +437,11 @@ export default function PendulumPage() {
     const tMax = Math.max(4, tEnd);
     const tMin = Math.max(0, tMax - WINDOW_SEC);
     const fPts = tArr.map((t, i) => [t, hist.F[i]]);
+    const fBound = Math.max(5, Math.ceil((Fmax * 1.15) / 5) * 5);
     return {
       ...base,
       xAxis: axis(palette, { name: 't (s)', min: tMin, max: tMax, nameGap: 24 }),
-      yAxis: axis(palette, { name: 'F (N)', min: -Fmax * 1.15, max: Fmax * 1.15, nameGap: 36 }),
+      yAxis: axis(palette, { name: 'F (N)', min: -fBound, max: fBound, nameGap: 36 }),
       series: [
         {
           ...line('控制力 F (N)', fPts, palette.series[2]),

@@ -337,12 +337,12 @@ export default function SpectrumPage() {
     }
 
     return {
-      ...baseOption(palette, { legend: spanMode === 'fund', grid: { left: 58, right: 20, top: spanMode === 'fund' ? 32 : 18, bottom: 38 } }),
+      ...baseOption(palette, { legend: spanMode === 'fund', grid: { left: 58, right: 20, top: spanMode === 'fund' ? 36 : 26, bottom: 38 } }),
       xAxis: axis(palette, { name: '频率 f (Hz)', min: fMin, max: fMax, nameGap: 25 }),
       yAxis: axis(palette, {
         name: scaleMode === 'db' ? '幅值 (dBV)' : '幅值 (V)',
         min: scaleMode === 'db' ? -140 : 0,
-        max: scaleMode === 'db' ? 10 : undefined,
+        max: scaleMode === 'db' ? 20 : undefined,
         nameGap: 40,
       }),
       series,

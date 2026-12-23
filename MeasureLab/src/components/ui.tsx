@@ -66,15 +66,17 @@ const LOG_STEPS = 1000;
 export function Slider({ label, value, min, max, step = 0.01, unit, onChange, log, format, hint, disabled, testId }: SliderProps) {
   const id = useId();
   const [text, setText] = useState<string | null>(null);
-  const toPos = (v: number) => (log ? (Math.log(v / min) / Math.log(max / min)) * LOG_STEPS : v);
+  const safeVal = Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : min;
+  const toPos = (v: number) => (log ? (Math.log(Math.max(v, min) / min) / Math.log(max / min || 2)) * LOG_STEPS : v);
   const fromPos = (p: number) => {
     if (!log) return p;
     const v = min * Math.pow(max / min, p / LOG_STEPS);
     // 对数刻度下保留 3 位有效数字
     return Number(v.toPrecision(3));
   };
-  const display = format ? format(value) : fmtVal(value, step);
-  const pct = ((toPos(value) - toPos(min)) / (toPos(max) - toPos(min))) * 100;
+  const display = format ? format(safeVal) : fmtVal(safeVal, step);
+  const span = toPos(max) - toPos(min);
+  const pct = span > 0 ? ((toPos(safeVal) - toPos(min)) / span) * 100 : 0;
   const commit = () => {
     if (text === null) return;
     const v = Number(text);

@@ -467,7 +467,7 @@ export function buildTimeOption(
   }
 
   return {
-    ...baseOption(p, { legend: true, grid: { left: 54, right: 18, top: 30, bottom: 38 } }),
+    ...baseOption(p, { legend: true, grid: { left: 54, right: 18, top: 38, bottom: 38 } }),
     xAxis: axis(p, { name: '时间 t (s)', nameGap: 24, min: 0, max: time.tEnd }),
     yAxis: axis(p, { name: mode === 'step' ? '幅值 y(t)' : '幅值 h(t)', nameGap: 36, scale: true }),
     series,

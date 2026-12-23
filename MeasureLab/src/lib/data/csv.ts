@@ -53,6 +53,11 @@ export function parseCSV(text: string): string[][] {
   return rows;
 }
 
+/** 清理文件名中的非法字符（兼容 Windows / macOS / Linux） */
+export function sanitizeFilename(name: string): string {
+  return name.replace(/[<>:"/\\|?*\x00-\x1f]+/g, '_').replace(/^\.+/, '_').trim() || 'export';
+}
+
 /** 触发浏览器下载（带 UTF-8 BOM，Excel 打开中文不乱码） */
 export function downloadText(filename: string, text: string, mime = 'text/csv;charset=utf-8') {
   const bom = mime.startsWith('text/csv') ? '\ufeff' : '';
@@ -60,7 +65,7 @@ export function downloadText(filename: string, text: string, mime = 'text/csv;ch
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = filename;
+  a.download = sanitizeFilename(filename);
   document.body.appendChild(a);
   a.click();
   a.remove();

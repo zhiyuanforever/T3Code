@@ -183,7 +183,9 @@ async function main() {
     // ---------- 浅色主题截图 ----------
     if (shots) {
       console.log('\n[浅色主题截图]');
-      await page.evaluate(() => localStorage.setItem('measurelab.theme', 'light'));
+      await page.click('[data-testid=theme-toggle]');
+      const lightOk = await page.evaluate(() => document.documentElement.dataset.theme === 'light');
+      record('切换到浅色主题成功', lightOk);
       for (const id of EXPERIMENTS) {
         await page.goto(`${BASE}#/${id}`, { waitUntil: 'networkidle' });
         await page.waitForSelector(`[data-testid=page-${id}]`);
@@ -192,7 +194,7 @@ async function main() {
       }
       const errs = takeErrors();
       record('浅色主题全部页面无错误', errs.length === 0, errs.slice(0, 2).join(' | '));
-      await page.evaluate(() => localStorage.setItem('measurelab.theme', 'dark'));
+      await page.click('[data-testid=theme-toggle]');
     }
 
     // ---------- 移动端布局 ----------
