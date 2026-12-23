@@ -1,0 +1,3 @@
+# Ensure Windows batch scripts keep exact CRLF line endings even in GitHub "Download ZIP"
+*.bat -text
+*.cmd -text

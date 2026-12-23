@@ -335,11 +335,14 @@ async function main() {
   });
 
   // V20
-  await check('V20', '16 个 Windows 一键批处理脚本存在且 --check 非交互全通过', () => {
+  await check('V20', 'Windows 一键批处理脚本存在、CRLF 编码正确且 --check 非交互全通过', () => {
     const bats = fs.readdirSync(STUDIO_ROOT).filter((f) => /^\d{2}-.*\.bat$/i.test(f)).sort();
-    assert(bats.length === 16, `预期 16 个 .bat 脚本，实际 ${bats.length}`);
+    assert(bats.length >= 17, `预期至少 17 个 .bat 脚本（含 00 初始化），实际 ${bats.length}`);
     for (const bat of bats) {
-      const res = spawnSync('cmd.exe', ['/c', path.join(STUDIO_ROOT, bat), '--check'], {
+      const fullPath = path.join(STUDIO_ROOT, bat);
+      const raw = fs.readFileSync(fullPath);
+      assert(raw.includes(Buffer.from('\r\n')), `${bat} 缺少 CRLF 换行符`);
+      const res = spawnSync('cmd.exe', ['/c', fullPath, '--check'], {
         cwd: STUDIO_ROOT,
         encoding: 'utf8',
         windowsHide: true,
@@ -348,7 +351,7 @@ async function main() {
       });
       assert(res.status === 0 && res.stdout.includes('[OK]'), `${bat} --check 失败: ${res.stdout} ${res.stderr}`);
     }
-    return '16 个中文批处理脚本在中文路径下全部非交互通过';
+    return `${bats.length} 个中文批处理脚本均为 CRLF 且非交互全通过`;
   });
 
   // V21
