@@ -1,0 +1,9 @@
+{
+  "id": "remotion-basic",
+  "code": "02",
+  "name": "Remotion 动画视频模板",
+  "workflowMode": "remotion-video",
+  "hasWebApp": false,
+  "hasRemotion": true,
+  "hasBlender": false
+}

@@ -1,0 +1,35 @@
+{
+  "name": "AI-3D-Studio",
+  "displayName": "AI 三维创作工作室",
+  "version": "1.0.0",
+  "host": "127.0.0.1",
+  "ports": {
+    "dashboardApi": 4170,
+    "dashboardUi": 4171,
+    "threeStudio": 4173,
+    "remotionStudio": 4175
+  },
+  "defaults": {
+    "videoPreset": "standard-1080p",
+    "fps": 30,
+    "durationInSeconds": 10,
+    "renderConcurrency": 4,
+    "blenderEngine": "CYCLES",
+    "blenderSamplesPreview": 32,
+    "blenderSamplesFinal": 64,
+    "seed": 42
+  },
+  "paths": {
+    "projects": "projects",
+    "templates": "templates",
+    "assets": "assets",
+    "blender": "blender",
+    "videos": "videos",
+    "renders": "renders",
+    "exports": "exports",
+    "previews": "previews",
+    "logs": "logs",
+    "cache": "cache",
+    "tools": "tools"
+  }
+}

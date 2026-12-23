@@ -1,0 +1,9 @@
+{
+  "id": "model-viewer",
+  "code": "04",
+  "name": "三维模型展示模板",
+  "workflowMode": "blender-three",
+  "hasWebApp": true,
+  "hasRemotion": false,
+  "hasBlender": false
+}

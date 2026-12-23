@@ -1,0 +1,9 @@
+{
+  "id": "blender-basic",
+  "code": "05",
+  "name": "Blender 程序化建模模板",
+  "workflowMode": "blender-standalone",
+  "hasWebApp": false,
+  "hasRemotion": false,
+  "hasBlender": true
+}

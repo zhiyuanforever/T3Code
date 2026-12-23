@@ -1,0 +1,9 @@
+{
+  "id": "three-remotion",
+  "code": "03",
+  "name": "Three.js + Remotion 联合视频模板",
+  "workflowMode": "three-remotion",
+  "hasWebApp": true,
+  "hasRemotion": true,
+  "hasBlender": false
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@ai3d/{{PROJECT_ID}}",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4183",
+    "build": "vite build",
+    "studio": "remotion studio src/remotion/index.ts --port 4184"
+  }
+}

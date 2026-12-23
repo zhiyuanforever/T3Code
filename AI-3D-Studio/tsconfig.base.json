@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "@ai3d/shared": ["packages/shared/src/index.ts"],
+      "@ai3d/animation-engine": ["packages/animation-engine/src/index.ts"],
+      "@ai3d/three-components": ["packages/three-components/src/index.ts"],
+      "@ai3d/video-components": ["packages/video-components/src/index.tsx"],
+      "@ai3d/utilities": ["packages/utilities/src/index.ts"]
+    }
+  }
+}

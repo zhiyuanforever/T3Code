@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+.pnpm-store/
+
+# Local portable heavy tools (auto-downloaded via scripts/setup-blender.mjs)
+tools/blender/
+
+# Build & Vite outputs
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Cache & runtime logs
+cache/
+logs/
+*.log
+__pycache__/
+*.pyc
+
+# Temporary render frames & scratch files
+renders/**/frames/
+renders/**/*.tmp
+videos/**/*.tmp
+previews/tmp/
+test-results/
+playwright-report/
+.cache/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.blend1
+*.blend2

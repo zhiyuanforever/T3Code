@@ -1,0 +1,212 @@
+{
+  "generatedAt": "2026-12-23T15:28:49.152Z",
+  "workspace": {
+    "root": "C:\\Users\\练轩成\\T3Code\\AI-3D-Studio",
+    "hasChineseChars": true,
+    "hasSpaces": false,
+    "permissions": {
+      "readable": true,
+      "writable": true,
+      "path": "C:\\Users\\练轩成\\T3Code\\AI-3D-Studio"
+    }
+  },
+  "os": {
+    "caption": "Microsoft Windows 11 家庭中文版",
+    "version": "10.0.22631",
+    "buildNumber": "22631",
+    "architecture": "64 位"
+  },
+  "hardware": {
+    "cpu": {
+      "model": "AMD Ryzen 9 7940HS w/ Radeon 780M Graphics",
+      "physicalCores": 8,
+      "logicalCores": 16,
+      "maxClockMHz": 4001
+    },
+    "memory": {
+      "totalGB": 31.81,
+      "freeGB": 6.1
+    },
+    "gpus": {
+      "discrete": [
+        {
+          "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "vram": "8188 MiB",
+          "driverVersion": "621.47",
+          "status": "OK"
+        }
+      ],
+      "integrated": [
+        {
+          "name": "Radeon 780M (集成于 CPU，当前系统以独显/直连输出为主)",
+          "status": "CPU 内置（当前设备管理器未启用或由独显直连）"
+        }
+      ],
+      "allAdapters": [
+        {
+          "Name": "GameViewer Virtual Display Adapter",
+          "AdapterRAM": null,
+          "DriverVersion": "15.6.5.199",
+          "Status": "OK",
+          "VideoProcessor": null
+        },
+        {
+          "Name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "AdapterRAM": 4293918720,
+          "DriverVersion": "32.0.16.2147",
+          "Status": "OK",
+          "VideoProcessor": "NVIDIA GeForce RTX 4060 Laptop GPU"
+        }
+      ]
+    },
+    "disks": [
+      {
+        "Name": "C",
+        "UsedGB": 814.5,
+        "FreeGB": 139.06,
+        "TotalGB": 953.56
+      }
+    ]
+  },
+  "software": {
+    "node": {
+      "installed": true,
+      "version": "v22.22.0",
+      "path": "C:\\Program Files\\nodejs\\node.exe"
+    },
+    "npm": {
+      "installed": true,
+      "version": "10.9.4",
+      "path": "C:\\Program Files\\nodejs\\npm.ps1"
+    },
+    "git": {
+      "installed": true,
+      "version": "git version 2.51.2.windows.1",
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe"
+    },
+    "python": {
+      "installed": true,
+      "version": "Python 3.13.5",
+      "path": "C:\\ProgramData\\anaconda3\\python.exe"
+    },
+    "ffmpeg": {
+      "installed": true,
+      "version": "ffmpeg version 8.1.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+      "path": "C:\\Users\\练轩成\\AppData\\Local\\Microsoft\\WinGet\\Links\\ffmpeg.exe"
+    },
+    "ffprobe": {
+      "installed": true,
+      "version": "ffprobe version 8.1.1-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
+      "path": "C:\\Users\\练轩成\\AppData\\Local\\Microsoft\\WinGet\\Links\\ffprobe.exe"
+    },
+    "blender": {
+      "installed": true,
+      "executable": "C:\\Users\\练轩成\\T3Code\\AI-3D-Studio\\tools\\blender\\blender-4.5.0-windows-x64\\blender.exe",
+      "source": "studio-portable",
+      "version": "4.5.0",
+      "rawVersion": "Blender 4.5.0",
+      "devices": {
+        "blenderVersion": "4.5.0",
+        "pythonVersion": "3.11.11",
+        "recommendedBackend": "OPTIX",
+        "backends": {
+          "OPTIX": {
+            "available": true,
+            "devices": [
+              "NVIDIA GeForce RTX 4060 Laptop GPU"
+            ]
+          },
+          "CUDA": {
+            "available": true,
+            "devices": [
+              "NVIDIA GeForce RTX 4060 Laptop GPU"
+            ]
+          },
+          "HIP": {
+            "available": false,
+            "devices": []
+          },
+          "ONEAPI": {
+            "available": false,
+            "devices": []
+          },
+          "CPU": {
+            "available": true,
+            "devices": [
+              "CPU"
+            ]
+          }
+        }
+      }
+    },
+    "browsers": {
+      "chrome": {
+        "installed": true,
+        "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "version": "159.0.8154.113"
+      },
+      "edge": {
+        "installed": true,
+        "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+        "version": "159.0.4402.55"
+      },
+      "playwrightCache": {
+        "dir": "C:\\Users\\练轩成\\AppData\\Local\\ms-playwright",
+        "browsers": [
+          "chromium-1148",
+          "chromium-1234",
+          "chromium-1243",
+          "chromium_headless_shell-1148",
+          "chromium_headless_shell-1234"
+        ]
+      }
+    },
+    "codex": {
+      "installed": true,
+      "version": "codex-cli 0.180.0",
+      "path": "C:\\Users\\练轩成\\AppData\\Roaming\\npm\\codex.ps1"
+    },
+    "antigravity": {
+      "available": true,
+      "capabilities": [
+        "文件系统读写与搜索",
+        "PowerShell 终端命令执行",
+        "Node.js / Python / Blender 自动化调用",
+        "Playwright 浏览器自动化与截图",
+        "多模态图像理解与视觉质量检查",
+        "项目级 Rules (.agents/rules/) 与 Skills (.agents/skills/)"
+      ]
+    }
+  },
+  "installedNodePackages": {
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/media-utils": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "@remotion/three": "4.0.551",
+    "@remotion/transitions": "4.0.551",
+    "lucide-react": "1.96.0",
+    "postprocessing": "6.39.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "three": "0.187.0",
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "eslint": "10.17.0",
+    "globals": "16.5.0",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0",
+    "vite": "8.4.5"
+  },
+  "missingDependencies": []
+}

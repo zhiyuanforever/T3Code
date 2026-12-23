@@ -1,0 +1,9 @@
+{
+  "name": "@ai3d/remotion-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts --port 4175"
+  }
+}

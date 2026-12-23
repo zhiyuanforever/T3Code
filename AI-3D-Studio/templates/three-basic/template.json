@@ -1,0 +1,9 @@
+{
+  "id": "three-basic",
+  "code": "01",
+  "name": "Three.js 基础实时交互模板",
+  "workflowMode": "three-realtime",
+  "hasWebApp": true,
+  "hasRemotion": false,
+  "hasBlender": false
+}

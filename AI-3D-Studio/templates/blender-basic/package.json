@@ -1,0 +1,9 @@
+{
+  "name": "@ai3d/{{PROJECT_ID}}",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "blender:build": "node ../../scripts/blender-run.mjs --script projects/{{PROJECT_NAME}}/blender/build_model.py"
+  }
+}

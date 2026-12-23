@@ -1,0 +1,23 @@
+{
+  "id": "planet-laboratory",
+  "name": "Planet-Laboratory",
+  "displayName": "星球实验室",
+  "template": "full-pipeline",
+  "workflowMode": "full-pipeline",
+  "createdAt": "2026-12-23T15:00:00.000Z",
+  "updatedAt": "2026-12-23T15:30:00.000Z",
+  "description": "AI-3D-Studio 端到端基准作品：Blender 程序化轨道空间站建模 → GLB 导出 → Three.js 地球/大气/云层/星空/轨道交互网页 → Remotion 10秒 1080P 视频输出。",
+  "hasWebApp": true,
+  "hasRemotion": true,
+  "hasBlender": true,
+  "compositions": [
+    "PlanetLaboratory-1080p",
+    "PlanetLaboratory-Preview",
+    "PlanetLaboratory-Vertical"
+  ],
+  "outputs": {
+    "blend": "projects/Planet-Laboratory/blender/planet_laboratory_station.blend",
+    "glb": "projects/Planet-Laboratory/public/models/orbital_station.glb",
+    "video": "videos/planet-laboratory-1080p.mp4"
+  }
+}

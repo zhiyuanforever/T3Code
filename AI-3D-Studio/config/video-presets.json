@@ -1,0 +1,93 @@
+{
+  "defaultPreset": "standard-1080p",
+  "presets": {
+    "quick-preview": {
+      "id": "quick-preview",
+      "label": "快速预览",
+      "description": "快速检查构图与动作节奏",
+      "width": 960,
+      "height": 540,
+      "fps": 24,
+      "codec": "h264",
+      "crf": 23,
+      "pixelFormat": "yuv420p"
+    },
+    "standard-1080p": {
+      "id": "standard-1080p",
+      "label": "标准视频 (1080P)",
+      "description": "默认推荐输出规格，兼顾画质与渲染速度",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "codec": "h264",
+      "crf": 18,
+      "pixelFormat": "yuv420p"
+    },
+    "cinema-24fps": {
+      "id": "cinema-24fps",
+      "label": "电影视频 (24FPS)",
+      "description": "电影感帧率与高质量编码",
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "codec": "h264",
+      "crf": 17,
+      "pixelFormat": "yuv420p"
+    },
+    "high-fps-60": {
+      "id": "high-fps-60",
+      "label": "高帧率视频 (60FPS)",
+      "description": "丝滑运动画面（仅在明确需要时选用）",
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "codec": "h264",
+      "crf": 18,
+      "pixelFormat": "yuv420p"
+    },
+    "qhd-2k": {
+      "id": "qhd-2k",
+      "label": "2K 视频 (1440P)",
+      "description": "高分辨率展示输出",
+      "width": 2560,
+      "height": 1440,
+      "fps": 30,
+      "codec": "h264",
+      "crf": 17,
+      "pixelFormat": "yuv420p"
+    },
+    "uhd-4k": {
+      "id": "uhd-4k",
+      "label": "4K 视频 (2160P)",
+      "description": "超高清电影级输出（耗时较长，仅在明确需要时选用）",
+      "width": 3840,
+      "height": 2160,
+      "fps": 30,
+      "codec": "h264",
+      "crf": 16,
+      "pixelFormat": "yuv420p"
+    },
+    "vertical-9x16": {
+      "id": "vertical-9x16",
+      "label": "竖屏视频 (9:16)",
+      "description": "移动端短视频规格",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "codec": "h264",
+      "crf": 18,
+      "pixelFormat": "yuv420p"
+    },
+    "square-1x1": {
+      "id": "square-1x1",
+      "label": "方形视频 (1:1)",
+      "description": "社交媒体方形展示规格",
+      "width": 1080,
+      "height": 1080,
+      "fps": 30,
+      "codec": "h264",
+      "crf": 18,
+      "pixelFormat": "yuv420p"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "three-interactive",
+  "code": "06",
+  "name": "Blender + Three.js 交互模板",
+  "workflowMode": "blender-three",
+  "hasWebApp": true,
+  "hasRemotion": false,
+  "hasBlender": true
+}

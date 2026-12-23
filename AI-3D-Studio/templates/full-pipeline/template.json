@@ -1,0 +1,9 @@
+{
+  "id": "full-pipeline",
+  "code": "07",
+  "name": "完整三维创作工作流模板",
+  "workflowMode": "full-pipeline",
+  "hasWebApp": true,
+  "hasRemotion": true,
+  "hasBlender": true
+}
