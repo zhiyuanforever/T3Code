@@ -1,0 +1,395 @@
+/* ==========================================================================
+   虚拟示波器与多通道信号发生器 — 模块私有样式
+   ========================================================================== */
+
+.osc-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.osc-toolbar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.osc-fft-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.osc-fft-win {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.osc-fft-win select {
+  width: auto;
+  min-width: 112px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.osc-theory-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+.osc-theory-table th,
+.osc-theory-table td {
+  padding: 5px 6px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.osc-theory-table th {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-mute);
+}
+
+.osc-theory-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.osc-toolbar-sep {
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+}
+
+.osc-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  align-items: start;
+}
+
+.osc-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.osc-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* 示波器屏幕外框 */
+.osc-screen-wrap {
+  display: flex;
+  flex-direction: column;
+  background: var(--screen);
+  border-radius: 0 0 var(--radius) var(--radius);
+  overflow: hidden;
+}
+
+.osc-hud-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-2);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+.osc-hud-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.osc-hud-item strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.osc-canvas-host {
+  position: relative;
+  width: 100%;
+  height: 410px;
+  user-select: none;
+  touch-action: none;
+  background: var(--screen);
+}
+
+.osc-canvas-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.osc-hud-bot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--panel-2);
+}
+
+.osc-ch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+}
+
+.osc-ch-chip:hover {
+  border-color: var(--border-strong);
+}
+
+.osc-ch-chip.on {
+  color: var(--text);
+  background: var(--panel-3);
+}
+
+.osc-ch-chip.off {
+  opacity: 0.48;
+}
+
+.osc-ch-chip.selected {
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.osc-ch-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* 通道选择条 */
+.osc-ch-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.osc-ch-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 4px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.osc-ch-tab:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.osc-ch-tab.active {
+  background: var(--panel-3);
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.osc-ch-tab.muted-ch {
+  opacity: 0.55;
+}
+
+/* 1-2-5 步进器 */
+.osc-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.osc-stepper-label {
+  font-size: 12px;
+  color: var(--text-dim);
+  min-width: 64px;
+}
+
+.osc-stepper-val {
+  flex: 1;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+}
+
+.osc-step-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.osc-step-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 测量读数网格 */
+.osc-meas-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.osc-subbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.osc-subbar-title {
+  font-family: var(--font);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  padding-right: 4px;
+}
+
+.osc-subbar-kv {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--text-dim);
+}
+
+.osc-subbar-kv strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* 预设按钮 */
+.osc-preset-select {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.osc-quick-ch-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.osc-quick-ch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 4px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.osc-quick-ch-btn.on {
+  background: var(--panel-3);
+  color: var(--text);
+}
+
+.osc-fft-peak {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+.osc-fft-peak strong {
+  color: var(--accent);
+}
+
+/* 响应式：中窄屏单列 */
+@media (max-width: 1120px) {
+  .osc-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .osc-canvas-host {
+    height: 320px;
+  }
+  .osc-meas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

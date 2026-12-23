@@ -1,0 +1,165 @@
+/* FFT 频谱分析模块私有样式 */
+
+.spec-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.spec-presets .btn {
+  height: 26px;
+  padding: 0 9px;
+  font-size: 11.5px;
+}
+
+.spec-tone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.spec-tone-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.spec-tone-row:hover {
+  border-color: var(--border-strong);
+}
+
+.spec-tone-row.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.spec-tone-row.off {
+  opacity: 0.55;
+}
+
+.spec-tone-check {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.spec-tone-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.spec-tone-name {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
+  width: 24px;
+}
+
+.spec-tone-meta {
+  flex: 1;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spec-tone-editor {
+  padding: 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+}
+
+.spec-tone-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.spec-info-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+.spec-info-strip strong {
+  font-family: var(--mono);
+  color: var(--accent);
+}
+
+.spec-table-scroll {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.spec-compact-table th,
+.spec-compact-table td {
+  padding: 6px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.spec-mini-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.spec-mini-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+}
+
+.spec-mini-stat span {
+  color: var(--text-mute);
+}
+
+.spec-mini-stat strong {
+  font-family: var(--mono);
+  color: var(--text);
+}
+
+.spec-win-row-active td {
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (max-width: 1080px) {
+  .spec-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,297 @@
+/* 控制系统频域与时域分析模块私有样式（前缀 .anl-） */
+
+.anl-tf-card {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  overflow-x: auto;
+  text-align: center;
+}
+
+.anl-tf-card .katex-display {
+  margin: 0.25em 0;
+}
+
+.anl-preset-desc {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  margin-top: -4px;
+  line-height: 1.45;
+}
+
+.anl-input-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.anl-input-row label {
+  font-size: 12px;
+  color: var(--text-dim);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.anl-text-input {
+  width: 100%;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.anl-text-input:focus {
+  border-color: var(--accent);
+}
+
+.anl-text-input.error {
+  border-color: var(--danger);
+}
+
+.anl-error-msg {
+  font-size: 11.5px;
+  color: var(--danger);
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+}
+
+/* ZPK 编辑器 */
+.anl-zpk-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.anl-zpk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.anl-zpk-btns {
+  display: flex;
+  gap: 4px;
+}
+
+.anl-mini-btn {
+  padding: 2px 7px;
+  font-size: 11px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.anl-mini-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.anl-mini-btn.danger:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.anl-zpk-row {
+  display: grid;
+  grid-template-columns: 36px 1fr 1fr 24px;
+  gap: 5px;
+  align-items: center;
+}
+
+.anl-zpk-row.real {
+  grid-template-columns: 36px 1fr 24px;
+}
+
+.anl-zpk-tag {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--text-mute);
+  text-align: center;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+}
+
+.anl-zpk-num {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+.anl-zpk-num:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* 顶部状态横幅 */
+.anl-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.anl-status-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.anl-status-text {
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+/* 四象限 / 单图切换 */
+.anl-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.anl-charts-grid.single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.anl-chart-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+/* 劳斯表 */
+.anl-routh-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.anl-routh-table th,
+.anl-routh-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.anl-routh-table th {
+  color: var(--text-mute);
+  font-weight: 600;
+  font-size: 11px;
+  background: var(--panel-2);
+}
+
+.anl-routh-table td:first-child,
+.anl-routh-table th:first-child {
+  text-align: left;
+  color: var(--accent);
+  font-weight: 600;
+  width: 58px;
+}
+
+.anl-routh-first {
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.anl-routh-signflip {
+  color: var(--danger);
+  font-weight: 700;
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+}
+
+.anl-routh-note {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* 静态误差系数小条 */
+.anl-err-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.anl-err-card {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+}
+
+.anl-err-card .k {
+  font-size: 11px;
+  color: var(--text-mute);
+}
+
+.anl-err-card .v {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.anl-err-card .e {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--text-dim);
+}
+
+.anl-nowrap {
+  white-space: nowrap;
+}
+
+/* 响应式：< 1150px 改为单列图表，< 900px 控制栏单列 */
+@media (max-width: 1150px) {
+  .anl-charts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .anl-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .anl-err-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

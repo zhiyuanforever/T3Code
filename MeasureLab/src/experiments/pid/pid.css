@@ -1,0 +1,250 @@
+/* PID 闭环控制仿真 — 模块私有样式 */
+
+.pid-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.pid-toolbar-left,
+.pid-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pid-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  margin: 0 2px;
+}
+
+.pid-live-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--screen);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.pid-live-clock span {
+  color: var(--text-mute);
+  font-size: 11px;
+}
+
+.pid-plant-eq {
+  margin: 6px 0 12px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--screen);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--accent);
+  line-height: 1.45;
+  overflow-x: auto;
+}
+
+.pid-tune-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pid-tune-btns .btn {
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.pid-quick-sp {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.pid-quick-sp .btn {
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.pid-sp-status {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--screen);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+.pid-sp-status strong {
+  color: var(--accent);
+}
+
+.pid-tune-card {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: var(--panel-2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pid-tune-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pid-tune-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.pid-tune-item {
+  padding: 5px 7px;
+  border-radius: 5px;
+  background: var(--screen);
+  border: 1px solid var(--border);
+}
+
+.pid-tune-item small {
+  display: block;
+  font-size: 10px;
+  color: var(--text-mute);
+}
+
+.pid-tune-item strong {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.pid-tune-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.pid-dist-btns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.pid-dist-btns .btn {
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.pid-ref-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed color-mix(in srgb, var(--ch4) 55%, var(--border));
+  background: color-mix(in srgb, var(--ch4) 8%, var(--panel));
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.pid-ref-bar strong {
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+.pid-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pid-dual-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pid-compact-seg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pid-compact-seg > span {
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.pid-sat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+.pid-sat-badge.sat-on {
+  border-color: color-mix(in srgb, var(--danger) 55%, var(--border));
+  background: color-mix(in srgb, var(--danger) 12%, var(--panel-2));
+  color: var(--danger);
+}
+
+@media (max-width: 1280px) {
+  .pid-metrics-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1080px) {
+  .pid-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .pid-tune-btns,
+  .pid-dist-btns,
+  .pid-dual-row {
+    grid-template-columns: 1fr;
+  }
+}
