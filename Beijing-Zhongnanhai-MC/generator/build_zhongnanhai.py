@@ -18,7 +18,7 @@ from anvil import write_level_dat
 from nanhai_palaces import (
     build_fengzeyuan_and_chunouzhai,
     build_huairentang,
-    build_jinggu_rockery_garden,
+    build_jinggu_and_south_gardens,
     build_qinzheng_hall,
     build_xinhuamen_and_screen_wall,
     build_yingtai_island_palaces,
@@ -53,15 +53,15 @@ def main() -> None:
     # Phase 1: Terrain, Zhonghai & Nanhai Lakes, Yingtai Island, Red Walls, Avenues, Bridges & Boats
     water_mask, yingtai_mask = build_terrain_lakes_and_walls(g)
 
-    # Phase 2: Southern & Nanhai Palaces (with full walkable furnished interiors!)
+    # Phase 2: Southern & Real-World Accurate Central-West Palaces (with full walkable furnished interiors!)
     build_xinhuamen_and_screen_wall(g)
     build_yingtai_island_palaces(g)
     build_qinzheng_hall(g)
     build_huairentang(g)
     build_fengzeyuan_and_chunouzhai(g)
-    build_jinggu_rockery_garden(g)
+    build_jinggu_and_south_gardens(g)
 
-    # Phase 3: Northern & Zhonghai Palaces (with full walkable furnished interiors!)
+    # Phase 3: Northern & Zhonghai Palaces (with authentic East/West lakefront orientations!)
     build_ziguangge_compound(g)
     build_xihuating_compound(g)
     build_wanshan_and_qiansheng_peninsula(g)
@@ -72,39 +72,42 @@ def main() -> None:
     # Phase 4: Ancient Pines/Cypresses, Weeping Willows & Crabapple Blossoms
     plant_imperial_garden_forests(g, water_mask, yingtai_mask)
 
-    # Ensure ceremonial spawn forecourt in front of Xinhuamen (-20, 1, 512) is completely unobstructed!
-    g.fill(-32, 1, 506, -8, 12, 518, "air")
+    # Keep spawn viewing zone (-20, 1, 514) clear WITHOUT touching the Flagpole at (-20, 505)!
+    g.fill(-32, 1, 510, -8, 12, 518, "air")
 
     # Phase 5: Auto-connect all glass panes, fences, bars & marble balustrades
     t_conn = time.perf_counter()
     n_conn = g.auto_connect_fences_panes_walls()
     print(f"  [Post] Auto-connected {n_conn:,} balustrades / lattice panes / fences in {time.perf_counter() - t_conn:.2f}s")
     print(f"  [Stats] Unique canonical vanilla block states registered: {len(g.id_to_entry)}")
+    print(f"  [Stats] Crisp Chinese text_display plaques/slogans registered: {len(g.text_displays)}")
     non_air = int((g.blocks != 0).sum())
     print(f"  [Stats] Active non-air blocks (Y=-16..+63): {non_air:,}")
 
-    # Phase 6: Export Anvil .mca regions & level.dat
+    # Phase 6: Export Anvil .mca regions, entities/*.mca & level.dat
     if os.path.exists(world_dir):
         shutil.rmtree(world_dir)
     os.makedirs(world_dir, exist_ok=True)
 
-    # Spawn right on the White-Marble Forecourt of Xinhuamen (-20, 1, 512) facing NORTH (180 deg)
-    # straight at Xinhuamen Gate, "为人民服务" Red Screen Wall, Nanhai Lake & Yingtai Island!
+    # Spawn slightly left of center axis (-23, 1, 514) facing NNE (-170 deg) so the central Flagpole
+    # frames cleanly without blocking Xinhuamen's Golden Emblem, "新华门" plaque, or the pure-red "为人民服务" Screen Wall!
     write_level_dat(
         world_dir=world_dir,
         level_name="北京中南海 Zhongnanhai 1:1",
-        spawn_x=-20,
+        spawn_x=-23,
         spawn_y=1,
-        spawn_z=512,
-        spawn_angle=180.0,
+        spawn_z=514,
+        spawn_angle=-170.0,
         day_time=2400,
     )
 
     t_exp = time.perf_counter()
     stats = g.export_anvil(os.path.join(world_dir, "region"))
-    print(f"  [Export] Exported {stats['total_chunks']} chunks in {time.perf_counter() - t_exp:.2f}s:")
+    ent_stats = g.export_entities(os.path.join(world_dir, "entities"))
+    print(f"  [Export] Exported {stats['total_chunks']} block chunks in {time.perf_counter() - t_exp:.2f}s:")
     mca_count = sum(1 for k in stats if k.endswith(".mca"))
-    print(f"           Region files: {mca_count} .mca files | Total size: {stats['total_bytes'] / (1024 * 1024):.2f} MB")
+    print(f"           Block regions:  {mca_count} .mca files | {stats['total_bytes'] / (1024 * 1024):.2f} MB")
+    print(f"           Entity regions: {ent_stats['total_entities']} text_displays across {ent_stats['entity_chunks']} chunks")
 
     # Phase 7: End-to-End .mca Verification & High-Res Exterior + Interior Cutaway Renders!
     from render_inspect import verify_and_render_world

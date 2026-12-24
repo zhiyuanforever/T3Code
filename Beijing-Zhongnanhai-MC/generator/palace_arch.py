@@ -504,6 +504,7 @@ def build_imperial_hall(
     stair_sides: Optional[Tuple[str, ...]] = None,
     has_dragon_ramp: bool = True,
     ridge_axis: str = "x",
+    plaque_text: Optional[str] = None,
 ) -> Dict[str, int]:
     """
     Build a complete 1:1 Chinese Imperial Palace Hall with:
@@ -727,6 +728,19 @@ def build_imperial_hall(
         ridge_axis=ridge_axis,
     )
 
+    # 5. Authentic Golden Chinese Imperial Plaque (匾额) via text_display right over front doorway!
+    if plaque_text:
+        bg_plaque = -535551404 if wall_style == "imperial_red" else -535556844  # deep imperial blue / black
+        py_plq = y_floor + wall_h - 1.5
+        if front_side == "south":
+            g.add_text_display(cx + 0.5, py_plq, cz + half_d + 2.08, 0.0, plaque_text, "#FFD700", True, 3.2, 3.2, background=bg_plaque)
+        elif front_side == "north":
+            g.add_text_display(cx + 0.5, py_plq, cz - half_d - 1.08, 180.0, plaque_text, "#FFD700", True, 3.2, 3.2, background=bg_plaque)
+        elif front_side == "east":
+            g.add_text_display(cx + half_w + 2.08, py_plq, cz + 0.5, -90.0, plaque_text, "#FFD700", True, 3.2, 3.2, background=bg_plaque)
+        elif front_side == "west":
+            g.add_text_display(cx - half_w - 1.08, py_plq, cz + 0.5, 90.0, plaque_text, "#FFD700", True, 3.2, 3.2, background=bg_plaque)
+
     return {
         "x0": cx - half_w + 1,
         "x1": cx + half_w - 1,
@@ -803,17 +817,68 @@ def furnish_imperial_throne_banquet_hall(g: WorldGrid, info: Dict[str, int], fac
                     g.set_block(side_x, y + 1, zc, "potted_white_tulip")
 
 
-def furnish_diplomatic_reception_hall(g: WorldGrid, info: Dict[str, int]) -> None:
+def furnish_diplomatic_reception_hall(g: WorldGrid, info: Dict[str, int], facing: str = "east") -> None:
     """
-    Furnish Ziguangge (紫光阁) 1F State Diplomatic Reception Hall + 2F Imperial Portrait Gallery:
-    - Massive Qing-style Emerald-Gold Landscape Painting Screen (青绿山水巨幅屏风!)
-    - Symmetrical curved Diplomatic Armchairs, carved wood tea tables with porcelain pots & flowers
-    - 2F Historic Gallery: portrait display panels, rosewood bookcases, viewing corridor overlooking Zhonghai!
+    Furnish Ziguangge (紫光阁) 1F State Diplomatic Reception Hall + 2F Imperial Portrait Gallery.
+    Supports authentic East-facing layout (facing Zhonghai Lake, with landscape screen along West wall!)
+    as well as South-facing layout.
     """
     cx, cz, y1 = info["cx"], info["cz"], info["y_floor"] + 1
     x0, x1, z0, z1 = info["x0"], info["x1"], info["z0"], info["z1"]
 
-    # Grand golden-bordered diplomatic carpet filling central hall
+    if facing == "east":
+        # Authentic East-facing Ziguangge: 41m N-S x 21m E-W!
+        g.fill(cx - 5, y1, cz - 9, cx + 5, y1, cz + 9, "red_carpet")
+        for oz in range(-9, 10):
+            g.set_block(cx - 5, y1, cz + oz, "yellow_carpet")
+            g.set_block(cx + 5, y1, cz + oz, "yellow_carpet")
+        # Monumental Emerald-Gold Landscape Painting Screen (青绿山水巨幅屏风) along WEST interior wall!
+        sc_x = x0 + 2
+        g.fill(sc_x, y1, cz - 8, sc_x, y1 + 4, cz + 8, "smooth_quartz")
+        g.fill_hollow_box(sc_x, y1, cz - 8, sc_x, y1 + 4, cz + 8, "dark_oak_planks")
+        for oz in range(-7, 8):
+            peak = int(round(1.5 + 1.8 * abs(math.sin(oz * 0.52))))
+            for dy in range(1, min(4, peak + 1)):
+                g.set_block(sc_x, y1 + dy, cz + oz, "emerald_block" if dy == 1 else "cyan_concrete")
+            if oz in (-5, 0, 5):
+                g.set_block(sc_x, y1 + 3, cz + oz, "gold_block")
+        # Symmetrical Diplomatic Reception Armchairs in front of screen facing East toward Zhonghai!
+        for az in (-2, 2):
+            g.set_block(sc_x + 2, y1, cz + az, "spruce_stairs[facing=west]")
+        g.set_block(sc_x + 2, y1, cz, "dark_oak_slab[type=top]")
+        g.set_block(sc_x + 2, y1 + 1, cz, "potted_red_tulip")
+        for side in (-1, 1):
+            ch_z = cz + side * 6
+            face = "south" if side == -1 else "north"
+            for ox in (-2, 0, 2, 4):
+                g.set_block(cx + ox, y1, ch_z, f"spruce_stairs[facing={face}]")
+                if ox in (-1, 1, 3):
+                    g.set_block(cx + ox, y1, ch_z, "dark_oak_slab[type=top]")
+            g.set_block(sc_x + 1, y1, cz + side * 9, "decorated_pot")
+            g.set_block(sc_x + 1, y1 + 1, cz + side * 9, "azalea_leaves")
+            g.set_block(x1 - 2, y1, cz + side * 9, "gold_block")
+            g.set_block(x1 - 2, y1 + 1, cz + side * 9, "oak_fence")
+            g.set_block(x1 - 2, y1 + 2, cz + side * 9, "ochre_froglight")
+        # 2F Imperial Merit Portrait Gallery overlooking Zhonghai Lake!
+        y2 = info["y_floor2"] + 1
+        if y2 > y1:
+            g.fill(cx - 4, y2, cz - 9, cx + 4, y2, cz + 9, "yellow_carpet")
+            for oz in range(-9, 10):
+                if oz % 3 == 0:
+                    g.fill(x0 + 1, y2, cz + oz, x0 + 1, y2 + 3, cz + oz, "bookshelf")
+                else:
+                    g.set_block(x0 + 1, y2, cz + oz, "dark_oak_planks")
+                    g.set_block(x0 + 1, y2 + 1, cz + oz, "decorated_pot" if oz % 2 == 0 else "potted_blue_orchid")
+                    g.fill(x0 + 1, y2 + 2, cz + oz, x0 + 1, y2 + 3, cz + oz, "yellow_concrete")
+            for dz_c in (-6, 0, 6):
+                g.set_block(cx, y2, cz + dz_c, "dark_oak_planks")
+                g.set_block(cx, y2 + 1, cz + dz_c, "glass")
+                g.set_block(cx, y2 + 2, cz + dz_c, "dark_oak_slab[type=bottom]")
+            for bz in (-7, -2, 2, 7):
+                g.set_block(x1 - 2, y2, cz + bz, "dark_oak_slab[type=bottom]")
+        return
+
+    # Fallback South-facing layout
     g.fill(cx - 9, y1, cz - 5, cx + 9, y1, cz + 5, "red_carpet")
     for ox in range(-9, 10):
         g.set_block(cx + ox, y1, cz - 5, "yellow_carpet")
@@ -1036,16 +1101,38 @@ def furnish_scholar_study_and_council(g: WorldGrid, info: Dict[str, int], mode: 
         g.set_block(cx + 2, y, z0 + 1, "note_block")
 
 
-def furnish_buddhist_hall(g: WorldGrid, info: Dict[str, int]) -> None:
+def furnish_buddhist_hall(g: WorldGrid, info: Dict[str, int], facing: str = "west") -> None:
     """
     Furnish Wanshan Hall (万善殿):
     - Elevated Lotus Marble Altar supporting Three Golden Buddha Statues (三世佛!)
-    - Incense offering tables, brass candlesticks, red chanting cushions & temple banners!
+    - Supports authentic West-facing layout (facing Zhonghai Lake, altar on East end!)
     """
     cx, cz, y = info["cx"], info["cz"], info["y_floor"] + 1
-    z0, z1 = info["z0"], info["z1"]
+    x0, x1, z0, z1 = info["x0"], info["x1"], info["z0"], info["z1"]
 
-    # Grand Lotus Marble Altar along North end
+    if facing == "west":
+        ax = x1 - 3
+        g.fill(ax - 1, y, cz - 7, ax + 1, y + 1, cz + 7, "smooth_quartz")
+        g.fill(ax - 1, y + 1, cz - 7, ax - 1, y + 1, cz + 7, "gold_block")
+        for bz, bh in [(cz - 5, 4), (cz, 5), (cz + 5, 4)]:
+            g.fill(ax, y + 2, bz - 1, ax + 1, y + 2, bz + 1, "gold_block")
+            g.fill(ax, y + 3, bz - 1, ax, y + 2 + bh - 1, bz + 1, "gold_block")
+            g.set_block(ax, y + 2 + bh, bz, "ochre_froglight")
+            g.set_block(ax + 1, y + 2 + bh, bz - 1, "yellow_stained_glass")
+            g.set_block(ax + 1, y + 2 + bh, bz + 1, "yellow_stained_glass")
+        g.fill(ax - 3, y, cz - 5, ax - 3, y, cz + 5, "crimson_planks")
+        g.fill(ax - 3, y + 1, cz - 5, ax - 3, y + 1, cz + 5, "yellow_carpet")
+        g.set_block(ax - 3, y + 1, cz, "cauldron")
+        g.set_block(ax - 3, y + 1, cz - 3, "lantern")
+        g.set_block(ax - 3, y + 1, cz + 3, "lantern")
+        g.set_block(ax - 3, y + 1, cz - 5, "decorated_pot")
+        g.set_block(ax - 3, y + 1, cz + 5, "decorated_pot")
+        g.fill(x0 + 2, y, cz - 4, ax - 5, y, cz + 4, "red_carpet")
+        for pz in (-3, 0, 3):
+            g.set_block(ax - 6, y, cz + pz, "yellow_carpet")
+        return
+
+    # Fallback South-facing layout
     az = z0 + 3
     g.fill(cx - 7, y, az - 1, cx + 7, y + 1, az + 1, "smooth_quartz")
     g.fill(cx - 7, y + 1, az + 1, cx + 7, y + 1, az + 1, "gold_block")

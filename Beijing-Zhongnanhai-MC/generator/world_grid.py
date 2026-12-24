@@ -15,7 +15,7 @@ from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 
-from anvil import build_chunk_nbt, make_palette_entry, write_region_file
+from anvil import build_chunk_nbt, export_entities_anvil, make_palette_entry, write_region_file
 
 
 def parse_block_spec(spec: str) -> Tuple[str, Optional[Dict[str, str]]]:
@@ -76,6 +76,45 @@ class WorldGrid:
         self.spec_to_id: Dict[str, int] = {}
         self.id_to_entry: List[Tuple[str, Optional[Dict[str, str]]]] = []
         self.b("minecraft:air")
+        self.text_displays: List[dict] = []
+
+    def add_text_display(
+        self,
+        x: float,
+        y: float,
+        z: float,
+        yaw: float,
+        text: str,
+        color: str = "#FFD700",
+        bold: bool = True,
+        scale_x: float = 4.0,
+        scale_y: float = 4.0,
+        background: int = 0,
+        shadow: bool = True,
+        view_range: float = 4.0,
+        line_width: int = 800,
+    ) -> None:
+        """Register a crisp floating minecraft:text_display plaque/calligraphy entity."""
+        self.text_displays.append(
+            {
+                "x": x,
+                "y": y,
+                "z": z,
+                "yaw": yaw,
+                "text": text,
+                "color": color,
+                "bold": bold,
+                "scale_x": scale_x,
+                "scale_y": scale_y,
+                "background": background,
+                "shadow": shadow,
+                "view_range": view_range,
+                "line_width": line_width,
+            }
+        )
+
+    def export_entities(self, entities_dir: str) -> Dict[str, int]:
+        return export_entities_anvil(entities_dir, self.text_displays)
 
     def bid(self, biome_name: str) -> int:
         if ":" not in biome_name:

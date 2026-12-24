@@ -46,10 +46,10 @@ def compute_water_and_island_masks(g: WorldGrid) -> Tuple[np.ndarray, np.ndarray
     zh_z_s = 74.0 + 8.0 * np.cos(xs * 0.02)
     zhonghai = (zs >= zh_z_n) & (zs <= zh_z_s) & (xs >= zh_x_left) & (xs <= zh_x_right)
 
-    # Cut out Wanshan Peninsula (万善殿 & 千圣殿半岛 jutting from NE shore around (255, -348))
-    wanshan_pen = (xs >= 216.0 + 5.0 * np.sin((zs + 350.0) * 0.05)) & (zs >= -408.0) & (zs <= -292.0)
-    # Cut out Shuiyunxie Islet (水云榭小岛 centered at (168, -260), radius 17)
-    shuiyun_islet = ((xs - 168.0) ** 2 + (zs + 260.0) ** 2) <= (17.5 ** 2)
+    # Cut out Wanshan Peninsula (万善殿 & 千圣殿半岛 jutting from NE shore around (255, -348), wide E-W for authentic West-facing Wanshan -> East Qiansheng!)
+    wanshan_pen = (xs >= 210.0 + 4.0 * np.sin((zs + 348.0) * 0.05)) & (zs >= -394.0) & (zs <= -302.0)
+    # Cut out Shuiyunxie Islet (水云榭湖心小岛 further out in Zhonghai at (148, -262), radius 17.5!)
+    shuiyun_islet = ((xs - 148.0) ** 2 + (zs + 262.0) ** 2) <= (17.5 ** 2)
     # Cut out Shuqing / Liushuiyin shore cove peninsula on east bank
     shuqing_shore = (xs >= 242.0) & (zs >= -185.0) & (zs <= -55.0)
     zhonghai &= (~wanshan_pen) & (~shuiyun_islet) & (~shuqing_shore)
@@ -88,10 +88,10 @@ def compute_water_and_island_masks(g: WorldGrid) -> Tuple[np.ndarray, np.ndarray
     # Keep northern bridge landing (Z < 216) flat at Y = 0
     island_elev = np.where(yingtai_mask & (zs < 216), 0, island_elev)
 
-    # 5. Chun'ouzhai Square Lotus Moat Pond (春耦斋四面荷花池 around (-295, 158))
+    # 5. Chun'ouzhai Square Lotus Moat Pond (春耦斋四面荷花池, authentically NW of Fengzeyuan & North of Jinggu at (-302, 154)!)
     co_moat = (
-        (xs >= -326) & (xs <= -264) & (zs >= 126) & (zs <= 190)
-        & ~((xs >= -312) & (xs <= -278) & (zs >= 142) & (zs <= 174))
+        (xs >= -332) & (xs <= -272) & (zs >= 124) & (zs <= 184)
+        & ~((xs >= -318) & (xs <= -286) & (zs >= 138) & (zs <= 170))
     )
 
     water_mask = beihai | zhonghai | bridge_strait | mid_canal | nanhai | co_moat
@@ -172,7 +172,7 @@ def build_terrain_lakes_and_walls(g: WorldGrid) -> Tuple[np.ndarray, np.ndarray]
     # Water cells within 18 blocks of shore in quiet coves get lush lotus clusters
     rng = np.random.default_rng(1949)
     lotus_zones = [
-        (-325, 127, -265, 189),  # Chun'ouzhai Lotus Moat!
+        (-331, 125, -273, 183),  # Chun'ouzhai Lotus Moat!
         (-105, 130, -35, 220),   # Nanhai NW Cove
         (170, 220, 275, 415),    # Nanhai East Lotus Bay
         (-85, -490, -15, -360),  # Zhonghai NW Cove
@@ -267,6 +267,13 @@ def _build_beijing_perimeter_and_walls(g: WorldGrid) -> None:
             _draw_magnolia_streetlamp(g, x, 566, y0=1)
             _draw_magnolia_streetlamp(g, x, 535, y0=1)
 
+    # Historic grey-brick Republican-era wall across West Chang'an Ave opposite Xinhuamen (Z = 572)!
+    g.fill(-260, 1, 572, 220, 4, 573, "polished_andesite")
+    g.fill(-260, 5, 571, 220, 5, 574, "stone_bricks")
+    for wx in range(-256, 220, 12):
+        g.fill(wx, 1, 571, wx + 1, 5, 574, "stone_bricks")
+        g.set_block(wx, 6, 572, "smooth_stone_slab[type=bottom]")
+
     # South Red Palace Wall along Z = 495 (leave grand opening X = -68..+28 for Xinhuamen & Eight-Character Walls!)
     _build_red_palace_wall_segment(g, -390, 495, -69, 495)
     _build_red_palace_wall_segment(g, 29, 495, 355, 495)
@@ -281,14 +288,15 @@ def _build_beijing_perimeter_and_walls(g: WorldGrid) -> None:
     for z in range(-530, 480, 24):
         _draw_magnolia_streetlamp(g, -396, z, y0=1)
         _plant_pine_or_willow(g, -438, 1, z, kind="oak")
-    # West Red Wall (with dignified West Gate arch at Z = -25)
-    _build_red_palace_wall_segment(g, -390, -548, -390, -35)
-    _build_red_palace_wall_segment(g, -390, -15, -390, 495)
+    # West Red Wall (with dignified West Gate arch at Z = -32 leading straight past Huairentang!)
+    _build_red_palace_wall_segment(g, -390, -548, -390, -42)
+    _build_red_palace_wall_segment(g, -390, -22, -390, 495)
     # West Gatehouse (中南海西门)
-    g.fill(-394, 0, -34, -386, 6, -16, "red_terracotta")
-    g.fill(-394, 1, -28, -386, 4, -22, "air")
-    g.fill(-395, 7, -35, -385, 7, -15, "bamboo_planks")
-    g.fill(-393, 8, -33, -387, 8, -17, "yellow_concrete")
+    g.fill(-394, 0, -41, -386, 6, -23, "red_terracotta")
+    g.fill(-394, 1, -35, -386, 4, -29, "air")
+    g.fill(-395, 7, -42, -385, 7, -22, "bamboo_planks")
+    g.fill(-393, 8, -40, -387, 8, -24, "yellow_concrete")
+    g.add_text_display(-394.08, 5.2, -31.5, 90.0, "中南海西门", "#FFD700", True, 2.8, 2.8, background=-535551404)
     # Traditional Beijing grey-brick Siheyuan streetfront west of Fuyou Street (X = -462..-444)
     for z_b in range(-520, 460, 48):
         g.fill(-460, 1, z_b, -445, 5, z_b + 36, "polished_andesite")
@@ -405,6 +413,8 @@ def _build_jinao_yudong_bridge_and_beihai(g: WorldGrid) -> None:
         g.fill(x, dy, -574, x, dy, -556, "gray_concrete")
         if x % 8 < 4:
             g.set_block(x, dy, -565, "yellow_concrete")
+    # Crisp Bridge Name Plaque facing South toward Zhonghai
+    g.add_text_display(55.5, 7.2, -551.8, 0.0, "金 鳌 玉 蝀 桥", "#FFD700", True, 4.2, 4.2, background=-535551404)
 
     # Iconic Beihai Tuancheng Round Fort (北海团城) elevated circular bastion north of east bridgehead (248, -610)!
     cx, cz = 248, -610
@@ -417,6 +427,7 @@ def _build_jinao_yudong_bridge_and_beihai(g: WorldGrid) -> None:
         g, cx, cz, y_ground=5, half_w=9, half_d=9, wall_h=5, platform_h=1,
         roof_style="cuanjian", roof_color="yellow", double_eave=True,
         wall_style="imperial_red", stair_sides=("south",), has_dragon_ramp=False,
+        plaque_text="团城 · 承光殿",
     )
 
 
@@ -428,28 +439,29 @@ def _build_internal_garden_paths(g: WorldGrid, water_mask: np.ndarray) -> None:
     b_air = g.b("air")
 
     paths = [
-        # Xinhuamen -> Screen Wall -> West & East Nanhai Lakeside Drives
-        (-20, 492, -20, 470, 10),
-        (-20, 460, -145, 456, 8),
-        (-145, 456, -145, 92, 8),       # Main West-Central Ceremonial Boulevard!
-        (-145, 255, -210, 255, 10),     # Huairentang Grand Ceremonial Approach!
-        (-255, 315, -255, 460, 8),      # Huairentang South Plaza to South Promenade
-        (-145, 456, -260, 456, 7),
-        (-145, 155, -260, 155, 6),      # Fengzeyuan & Chun'ouzhai Path
-        (-145, 92, 298, 97, 8),         # Central Dividing Embankment Avenue (Qinzheng Hall -> Yingtai Bridge -> East Bank!)
-        # West Zhonghai Imperial Boulevard (North from Qinzheng Hall past Ziguangge & Xihuating!)
-        (-145, 92, -135, -235, 8),
-        (-135, -235, -135, -530, 8),
-        (-135, -415, -240, -415, 7),    # Xihuating Entry Drive
-        (-145, -25, -385, -25, 8),      # Main Avenue to West Gate (西门)
-        (-255, 120, -255, -200, 7),     # Western Courtyard Connector
+        # Xinhuamen -> Screen Wall -> South & West Nanhai Lakeside Drives
+        (-20, 488, -20, 472, 10),
+        (-20, 462, -135, 458, 8),
+        (-135, 458, -135, 92, 8),       # Main West Nanhai Shore Drive!
+        (-135, 318, -255, 318, 7),      # Swimming Pool Hall & South Courtyard Link
+        (-255, 458, -255, 298, 7),      # SW Historic Courtyard Avenue
+        (-135, 458, -320, 458, 7),
+        (-135, 195, -260, 195, 6),      # Fengzeyuan (Yiniantang + Juxiang Study) Front Drive
+        (-135, 92, 298, 97, 8),         # Central Dividing Embankment Avenue (Qinzheng Hall -> Yingtai Bridge -> East Bank!)
+        (-135, 92, -268, 92, 8),        # Boulevard linking Qinzheng Hall, Huairentang South Plaza & Chun'ouzhai!
+        # West Zhonghai Imperial Boulevard (North from Qinzheng/Huairentang past Ziguangge & Xihuating!)
+        (-126, 92, -120, -235, 8),
+        (-120, -235, -120, -530, 8),
+        (-120, -415, -240, -415, 7),    # Xihuating Entry Drive
+        (-122, -32, -385, -32, 8),      # Main Avenue to West Gate (西门) passing right north of Huairentang!
+        (-268, 92, -268, -200, 7),      # Western Courtyard Connector
         # East Shore Imperial Promenade (North-South along East Lake Shore!)
         (312, 460, 312, -530, 7),
-        (312, -345, 278, -345, 6),      # Wanshan Peninsula Path
-        (312, -260, 240, -260, 6),      # Shuiyunxie Bridge Approach
+        (312, -348, 295, -348, 6),      # Wanshan & Qiansheng Peninsula Path
+        (312, -262, 240, -262, 6),      # Shuiyunxie Bridge Approach
         (312, -125, 260, -125, 5),      # Shuqing / Liushuiyin Entry
-        (-145, 462, 312, 462, 6),       # South Shore Path behind Red Wall
-        (-135, -532, 312, -532, 6),     # North Shore Path
+        (-135, 462, 312, 462, 6),       # South Shore Path behind Red Wall
+        (-120, -532, 312, -532, 6),     # North Shore Path
     ]
 
     for x0, z0, x1, z1, width in paths:
@@ -628,10 +640,10 @@ def plant_imperial_garden_forests(g: WorldGrid, water_mask: np.ndarray, yingtai_
         tz = int(rng.integers(-540, 488))
         if water_mask[tz - g.min_z, tx - g.min_x]:
             continue
-        # Keep ceremonial plazas around Xinhuamen (-20, 455..495) & Huairentang south (-255, 282..318) crisp
-        if -65 <= tx <= 25 and 452 <= tz <= 495:
+        # Keep ceremonial plazas around Xinhuamen (-20, 455..500) & Huairentang south (-215, 45..88) crisp
+        if -68 <= tx <= 28 and 452 <= tz <= 500:
             continue
-        if -285 <= tx <= -225 and 282 <= tz <= 318:
+        if -255 <= tx <= -175 and 46 <= tz <= 88:
             continue
         for sy in range(4, -1, -1):
             if g.get_block(tx, sy, tz) == b_grass:

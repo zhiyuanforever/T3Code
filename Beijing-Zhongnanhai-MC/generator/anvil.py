@@ -20,12 +20,15 @@ import numpy as np
 
 from nbt import (
     TAG_COMPOUND,
+    TAG_DOUBLE,
+    TAG_FLOAT,
     TAG_STRING,
     Byte,
     Compound,
     Double,
     Float,
     Int,
+    IntArray,
     ListTag,
     Long,
     LongArray,
@@ -218,6 +221,98 @@ def build_chunk_nbt(
         }
     )
     return dumps(chunk_root, root_name="")
+
+
+def build_text_display_nbt(
+    entity_index: int,
+    x: float,
+    y: float,
+    z: float,
+    yaw: float,
+    text: str,
+    color: str = "#FFD700",
+    bold: bool = True,
+    scale_x: float = 4.0,
+    scale_y: float = 4.0,
+    background: int = 0,
+    shadow: bool = True,
+    view_range: float = 4.0,
+    line_width: int = 800,
+) -> Compound:
+    """Build a 100% vanilla 1.20.4 -> 26.4.1 minecraft:text_display entity Compound."""
+    import json
+
+    text_json = json.dumps({"text": text, "color": color, "bold": bold}, ensure_ascii=False)
+    # Deterministic unique 128-bit UUID as 4 signed int32s
+    u0 = 0x5A4E4801  # 'ZNH\x01'
+    u1 = 0x20261224
+    u2 = (entity_index * 2654435761) & 0x7FFFFFFF
+    u3 = (entity_index + 100001) & 0x7FFFFFFF
+
+    return Compound(
+        {
+            "id": String("minecraft:text_display"),
+            "UUID": IntArray([u0, u1, u2, u3]),
+            "Pos": ListTag(TAG_DOUBLE, [Double(float(x)), Double(float(y)), Double(float(z))]),
+            "Motion": ListTag(TAG_DOUBLE, [Double(0.0), Double(0.0), Double(0.0)]),
+            "Rotation": ListTag(TAG_FLOAT, [Float(float(yaw)), Float(0.0)]),
+            "text": String(text_json),
+            "line_width": Int(line_width),
+            "background": Int(background),
+            "text_opacity": Byte(-1),
+            "alignment": String("center"),
+            "billboard": String("fixed"),
+            "shadow": Byte(1 if shadow else 0),
+            "see_through": Byte(0),
+            "default_background": Byte(0),
+            "view_range": Float(float(view_range)),
+            "brightness": Compound({"block": Int(15), "sky": Int(15)}),
+            "transformation": Compound(
+                {
+                    "translation": ListTag(TAG_FLOAT, [Float(0.0), Float(0.0), Float(0.0)]),
+                    "left_rotation": ListTag(TAG_FLOAT, [Float(0.0), Float(0.0), Float(0.0), Float(1.0)]),
+                    "scale": ListTag(TAG_FLOAT, [Float(float(scale_x)), Float(float(scale_y)), Float(1.0)]),
+                    "right_rotation": ListTag(TAG_FLOAT, [Float(0.0), Float(0.0), Float(0.0), Float(1.0)]),
+                }
+            ),
+        }
+    )
+
+
+def export_entities_anvil(entities_dir: str, entity_specs: List[dict]) -> Dict[str, int]:
+    """
+    Export all display entities into standard Minecraft Java 1.20.4 entities/r.<rx>.<rz>.mca files
+    (automatically migrated by Minecraft 26.4.1 Upgrade-and-Play into dimensions/minecraft/overworld/entities/).
+    """
+    os.makedirs(entities_dir, exist_ok=True)
+    # Group entities by chunk (cx, cz)
+    by_chunk: Dict[Tuple[int, int], List[Compound]] = {}
+    for idx, sp in enumerate(entity_specs):
+        cx = int(np.floor(sp["x"])) >> 4
+        cz = int(np.floor(sp["z"])) >> 4
+        ent = build_text_display_nbt(entity_index=idx + 1, **sp)
+        by_chunk.setdefault((cx, cz), []).append(ent)
+
+    by_region: Dict[Tuple[int, int], Dict[Tuple[int, int], bytes]] = {}
+    for (cx, cz), ents in by_chunk.items():
+        rx, rz = cx >> 5, cz >> 5
+        lx, lz = cx & 31, cz & 31
+        chunk_root = Compound(
+            {
+                "DataVersion": Int(DATA_VERSION),
+                "Position": IntArray([cx, cz]),
+                "Entities": ListTag(TAG_COMPOUND, ents),
+            }
+        )
+        by_region.setdefault((rx, rz), {})[(lx, lz)] = dumps(chunk_root, root_name="")
+
+    stats = {"total_entities": len(entity_specs), "entity_chunks": len(by_chunk), "total_bytes": 0}
+    for (rx, rz), rchunks in sorted(by_region.items()):
+        fname = f"r.{rx}.{rz}.mca"
+        nbytes = write_region_file(os.path.join(entities_dir, fname), rchunks)
+        stats[fname] = nbytes
+        stats["total_bytes"] += nbytes
+    return stats
 
 
 def write_region_file(path: str, chunks: Dict[Tuple[int, int], bytes]) -> int:

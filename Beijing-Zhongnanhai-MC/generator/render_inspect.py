@@ -147,7 +147,29 @@ def load_and_verify_world(world_dir: str) -> Tuple[np.ndarray, list]:
     d = lvl["Data"]
     assert d["DataVersion"] == 3700
     assert d["GameType"] == 1
-    assert d["SpawnX"] == -20 and d["SpawnY"] == 1 and d["SpawnZ"] == 512
+    assert d["SpawnX"] == -23 and d["SpawnY"] == 1 and d["SpawnZ"] == 514
+
+    # Also verify entities/*.mca files & all text_display plaques/slogans!
+    ent_dir = os.path.join(world_dir, "entities")
+    assert os.path.isdir(ent_dir), "Missing entities/ directory!"
+    ent_files = sorted(f for f in os.listdir(ent_dir) if f.endswith(".mca"))
+    total_ents = 0
+    found_texts = []
+    for ef in ent_files:
+        echunks = read_region_chunks(os.path.join(ent_dir, ef))
+        for cd in echunks.values():
+            assert cd["DataVersion"] == 3700
+            assert len(cd["Position"]) == 2
+            for ent in cd["Entities"]:
+                assert ent["id"] == "minecraft:text_display"
+                assert len(ent["UUID"]) == 4
+                total_ents += 1
+                found_texts.append(ent["text"])
+    assert any("为 人 民 服 务" in t for t in found_texts), "Missing 为人民服务 text_display!"
+    assert any("新 华 门" in t for t in found_texts), "Missing 新华门 text_display!"
+    assert any("伟大的中国共产党万岁" in t for t in found_texts), "Missing left wall slogan!"
+    assert any("战无不胜的毛泽东思想万岁" in t for t in found_texts), "Missing right wall slogan!"
+    print(f"  [Verify] Entities PASSED! Verified {total_ents} text_display plaques/slogans across {len(ent_files)} entity region files.")
 
     sx = MAX_X - MIN_X
     sz = MAX_Z - MIN_Z
@@ -242,19 +264,21 @@ def render_top_down(grid: np.ndarray, rgb_lut: np.ndarray, out_path: str) -> Ima
         (55, -565, "Jin'ao Yudong 9-Arch Bridge"),
         (248, -610, "Beihai Tuancheng"),
         (-278, -415, "Xihuating Siheyuan"),
-        (-175, -235, "Ziguangge + Wucheng Hall"),
-        (250, -348, "Wanshan & Qiansheng Halls"),
-        (168, -260, "Shuiyunxie (Taiye Qiufeng)"),
+        (-162, -235, "Ziguangge (E) + Wucheng (W)"),
+        (256, -348, "Wanshan (W) + Qiansheng (E)"),
+        (148, -262, "Shuiyunxie (Taiye Qiufeng)"),
         (285, -125, "Shuqing / Liushuiyin"),
-        (-270, -88, "West Courtyard North"),
-        (-270, 35, "West Courtyard South"),
+        (-274, -104, "State Council North Courtyard"),
+        (-215, 24, "Huairentang Auditorium"),
         (-52, 92, "Qinzheng Hall"),
-        (-205, 174, "Fengzeyuan (Yiniantang / Juxiang)"),
-        (-295, 158, "Chun'ouzhai (Lotus Moat)"),
-        (-255, 255, "Huairentang Auditorium"),
+        (-302, 154, "Chun'ouzhai (Lotus Moat)"),
+        (-224, 184, "Fengzeyuan: Yiniantang (W)"),
+        (-160, 192, "Juxiang Study (E)"),
+        (-308, 242, "Jinggu Rockery Garden"),
+        (-195, 318, "Indoor Swimming Pool Hall"),
+        (-302, 366, "Jurentang Memorial Courtyard"),
         (88, 276, "Yingtai Island Palaces"),
-        (-315, 388, "Jinggu Rockery Garden"),
-        (-20, 495, "Xinhuamen + Red Screen Wall (SPAWN)"),
+        (-20, 489, "Xinhuamen + Pure-Red Screen Wall"),
     ]
     for wx, wz, text in labels:
         px = wx - MIN_X
@@ -408,11 +432,11 @@ def verify_and_render_world(world_dir: str, preview_dir: str) -> None:
         out_path=os.path.join(preview_dir, "aerial_isometric_night.png"),
     )
 
-    # 2x2 Exterior Closeups Sheet
-    e1 = render_isometric_box(grid, rgb_lut, emit_lut, (-75, 35, -1, 28, 452, 524), (720, 620), yaw_deg=-26.0, pitch_deg=26.0)
+    # 2x2 Exterior Closeups Sheet (using clean orthographic front + isometric angles!)
+    e1 = render_isometric_box(grid, rgb_lut, emit_lut, (-75, 35, -1, 28, 456, 520), (720, 620), yaw_deg=-18.0, pitch_deg=24.0)
     e2 = render_isometric_box(grid, rgb_lut, emit_lut, (24, 152, -1, 32, 198, 392), (720, 620), yaw_deg=-35.0, pitch_deg=28.0)
-    e3 = render_isometric_box(grid, rgb_lut, emit_lut, (-235, -118, -1, 32, -284, -194), (720, 620), yaw_deg=-32.0, pitch_deg=28.0)
-    e4 = render_isometric_box(grid, rgb_lut, emit_lut, (148, 285, -1, 32, -402, -242), (720, 620), yaw_deg=-40.0, pitch_deg=28.0)
+    e3 = render_isometric_box(grid, rgb_lut, emit_lut, (-248, -118, -1, 32, -280, -190), (720, 620), yaw_deg=-32.0, pitch_deg=28.0)
+    e4 = render_isometric_box(grid, rgb_lut, emit_lut, (130, 305, -1, 32, -395, -242), (720, 620), yaw_deg=-40.0, pitch_deg=28.0)
     ext_sheet = Image.new("RGB", (1440, 1240), (18, 22, 32))
     ext_sheet.paste(e1, (0, 0))
     ext_sheet.paste(e2, (720, 0))
@@ -420,20 +444,70 @@ def verify_and_render_world(world_dir: str, preview_dir: str) -> None:
     ext_sheet.paste(e4, (720, 620))
     draw = ImageDraw.Draw(ext_sheet)
     for tx, ty, lbl in [
-        (16, 14, "Xinhuamen (Baoyuelou) + 'Serve the People' Red Screen Wall"),
+        (16, 14, "Xinhuamen + Flagpole + National Emblem + Pure-Red Screen Wall"),
         (736, 14, "Yingtai Island Palaces (Xiangluan / Hanyuan / Penglai / Yingxun)"),
-        (16, 634, "Ziguangge (Green-Gold Imperial Roof) + Wucheng Hall"),
-        (736, 634, "Wanshan Hall + Qiansheng Round Hall + Shuiyunxie Water Pavilion"),
+        (16, 634, "Ziguangge (Facing EAST over Zhonghai) + Rear Wucheng Hall"),
+        (736, 634, "Wanshan (Facing WEST) + Qiansheng Round Hall + Shuiyunxie Lake Islet"),
     ]:
         draw.rectangle((tx - 4, ty - 2, tx + len(lbl) * 6 + 10, ty + 14), fill=(16, 20, 32))
         draw.text((tx, ty), lbl, fill=(255, 255, 255))
     ext_sheet.save(os.path.join(preview_dir, "closeups_exteriors.png"))
 
-    # 2x2 INTERIOR CUTAWAY Sheet (horizontally sliced open right below roofs to verify furniture!)
-    i1 = render_isometric_box(grid, rgb_lut, emit_lut, (-282, -228, 2, 11, 232, 278), (720, 620), yaw_deg=-25.0, pitch_deg=44.0)
-    i2 = render_isometric_box(grid, rgb_lut, emit_lut, (-198, -152, 2, 9, -248, -222), (720, 620), yaw_deg=-25.0, pitch_deg=46.0)
+    # Direct Front Elevation of Xinhuamen + Direct Front Elevation of Pure-Red Screen Wall (to verify Red Background!)
+    def render_front_elevation(x0_b, x1_b, y0_b, y1_b, z_near, z_far):
+        sub = grid[y0_b - GRID_MIN_Y : y1_b - GRID_MIN_Y, z_far - MIN_Z : z_near - MIN_Z, x0_b - MIN_X : x1_b - MIN_X]
+        # Reverse Z so we scan from south (near) to north (far)
+        sub_s = sub[:, ::-1, :]
+        non_a = sub_s != 0
+        has = non_a.any(axis=1)
+        fd = np.argmax(non_a, axis=1)
+        h_e, w_e = has.shape
+        yy, xx = np.indices((h_e, w_e))
+        bid = np.where(has, sub_s[yy, fd, xx], 0)
+        canvas = np.full((h_e, w_e, 3), [136, 190, 240], dtype=np.float32)
+        col = rgb_lut[bid]
+        shade = np.clip(1.0 - fd.astype(np.float32) * 0.008, 0.72, 1.0)[:, :, None]
+        canvas[has] = np.clip(col[has] * shade[has], 0, 255)
+        return Image.fromarray(canvas[::-1].astype(np.uint8), mode="RGB").resize((w_e * 8, h_e * 8), Image.Resampling.NEAREST)
+
+    front_xm = render_front_elevation(-74, 34, 0, 26, 514, 466)
+    front_sw = render_front_elevation(-42, 2, 0, 14, 476, 466)
+    # Overlay crisp preview of the in-game text_display calligraphy using Microsoft YaHei font!
+    from PIL import ImageFont
+    try:
+        f_title = ImageFont.truetype(r"C:\Windows\Fonts\msyhbd.ttc", 16)
+        f_big = ImageFont.truetype(r"C:\Windows\Fonts\msyhbd.ttc", 28)
+        f_mid = ImageFont.truetype(r"C:\Windows\Fonts\msyhbd.ttc", 15)
+        f_sm = ImageFont.truetype(r"C:\Windows\Fonts\msyhbd.ttc", 14)
+    except Exception:
+        f_title = f_big = f_mid = f_sm = ImageFont.load_default()
+
+    # Draw in-game text_display preview onto front_xm & front_sw
+    d_xm = ImageDraw.Draw(front_xm)
+    # "新 华 门" on blue plaque at x=-20 (pixel (54)*8 = 432), y=7.5 (pixel (26-8)*8 = 144)
+    d_xm.text((436, 144), "新 华 门", fill=(255, 215, 0), font=f_sm, anchor="mm")
+    # Left & Right Eight-Character Red Wall Slogans
+    d_xm.text((156, 174), "伟大的中国共产党万岁！", fill=(255, 255, 255), font=f_mid, anchor="mm")
+    d_xm.text((712, 174), "战无不胜的毛泽东思想万岁！", fill=(255, 255, 255), font=f_mid, anchor="mm")
+
+    d_sw = ImageDraw.Draw(front_sw)
+    # "为 人 民 服 务" centered on the PURE DEEP-RED screen wall!
+    d_sw.text((front_sw.width // 2, 74), "为 人 民 服 务", fill=(255, 215, 0), font=f_big, anchor="mm")
+
+    fw = max(front_xm.width, front_sw.width)
+    x_sheet = Image.new("RGB", (fw, front_xm.height + front_sw.height + 68), (20, 24, 34))
+    x_sheet.paste(front_xm, ((fw - front_xm.width) // 2, 28))
+    x_sheet.paste(front_sw, ((fw - front_sw.width) // 2, front_xm.height + 58))
+    d_x = ImageDraw.Draw(x_sheet)
+    d_x.text((16, 4), "新华门正立面（国旗杆 + 二楼国徽 + 一楼青底金字「新华门」匾 + 两侧八字红墙标语）", fill=(255, 255, 255), font=f_title)
+    d_x.text((16, front_xm.height + 34), "门内大红影壁正立面（纯正大红底 + 鎏金大字「为人民服务」text_display 实景效果）", fill=(255, 215, 0), font=f_title)
+    x_sheet.save(os.path.join(preview_dir, "closeup_xinhuamen_front.png"))
+
+    # 2x2 INTERIOR CUTAWAY Sheet (updated to REAL-WORLD accurate coordinates!)
+    i1 = render_isometric_box(grid, rgb_lut, emit_lut, (-242, -188, 2, 11, 2, 46), (720, 620), yaw_deg=-25.0, pitch_deg=44.0)
+    i2 = render_isometric_box(grid, rgb_lut, emit_lut, (-176, -148, 2, 9, -258, -212), (720, 620), yaw_deg=-25.0, pitch_deg=46.0)
     i3 = render_isometric_box(grid, rgb_lut, emit_lut, (68, 108, 5, 13, 261, 287), (720, 620), yaw_deg=-25.0, pitch_deg=46.0)
-    i4 = render_isometric_box(grid, rgb_lut, emit_lut, (232, 268, 2, 16, -390, -312), (720, 620), yaw_deg=-35.0, pitch_deg=42.0)
+    i4 = render_isometric_box(grid, rgb_lut, emit_lut, (220, 298, 2, 16, -370, -326), (720, 620), yaw_deg=-35.0, pitch_deg=42.0)
     int_sheet = Image.new("RGB", (1440, 1240), (18, 22, 32))
     int_sheet.paste(i1, (0, 0))
     int_sheet.paste(i2, (720, 0))
@@ -441,18 +515,18 @@ def verify_and_render_world(world_dir: str, preview_dir: str) -> None:
     int_sheet.paste(i4, (720, 620))
     draw2 = ImageDraw.Draw(int_sheet)
     for tx, ty, lbl in [
-        (16, 14, "INTERIOR CUTAWAY: Huairentang Grand Auditorium, Stage & Sloped Seating"),
-        (736, 14, "INTERIOR CUTAWAY: Ziguangge Diplomatic Reception Hall & Landscape Screen"),
-        (16, 634, "INTERIOR CUTAWAY: Yingtai Hanyuan Hall Throne, 5-Panel Screen & Banquet Tables"),
-        (736, 634, "INTERIOR CUTAWAY: Wanshan Three Golden Buddhas + Qiansheng 7-Tier Pagoda"),
+        (16, 14, "INTERIOR: Huairentang Auditorium (Relocated to Real NW Zhonghai Shore!)"),
+        (736, 14, "INTERIOR: Ziguangge Diplomatic Hall (Oriented EAST + West Landscape Screen)"),
+        (16, 634, "INTERIOR: Yingtai Hanyuan Hall Throne, 5-Panel Screen & Banquet Tables"),
+        (736, 634, "INTERIOR: Wanshan (Facing WEST) Three Buddhas + Qiansheng (EAST) 7-Tier Pagoda"),
     ]:
         draw2.rectangle((tx - 4, ty - 2, tx + len(lbl) * 6 + 10, ty + 14), fill=(16, 20, 32))
         draw2.text((tx, ty), lbl, fill=(255, 255, 255))
     int_sheet.save(os.path.join(preview_dir, "closeups_interiors.png"))
 
-    # Crisp 64x64 Minecraft world icon.png from Xinhuamen closeup!
-    w_e, h_e = e1.size
+    # Crisp 64x64 Minecraft world icon.png from Xinhuamen Front Elevation!
+    w_e, h_e = front_xm.size
     side = min(w_e, h_e)
     left = (w_e - side) // 2
-    e1.crop((left, 0, left + side, side)).resize((64, 64), Image.Resampling.LANCZOS).save(os.path.join(world_dir, "icon.png"))
-    print("  [Render] Saved all 5 preview sheets + custom 64x64 world icon.png!")
+    front_xm.crop((left, 0, left + side, side)).resize((64, 64), Image.Resampling.LANCZOS).save(os.path.join(world_dir, "icon.png"))
+    print("  [Render] Saved all 6 preview sheets + custom 64x64 world icon.png!")
