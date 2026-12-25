@@ -256,7 +256,7 @@ button.active {{
   <header>
     <div class="title-block">
       <h1>星夜猫耳少女 · Minecraft 3D 皮肤</h1>
-      <p>64×64 标准 Java / 基岩版通用皮肤 · 双层立体剪裁（3D 猫耳、星饰、蓬松泡泡袖、露腰层次、渐变长发与尾巴）</p>
+      <p>64×64 标准 Java / 基岩版通用皮肤 · 双层立体剪裁（3D 尖猫耳、侧星发饰、露腰星夜礼服、喇叭袖与丝滑渐变长发）</p>
     </div>
     <div class="badges">
       <span class="badge">推荐：Slim 纤细手臂 (3px)</span>
@@ -276,7 +276,7 @@ button.active {{
         <button data-cam="front">正视图</button>
         <button data-cam="left">左侧（星饰&amp;丸子头）</button>
         <button data-cam="right">右侧（腿环）</button>
-        <button data-cam="back">背面（长发&amp;尾巴）</button>
+        <button data-cam="back">背面（长发&amp;燕尾蝶结）</button>
         <button data-cam="face">面部特写</button>
       </div>
     </section>
@@ -326,7 +326,7 @@ button.active {{
           <li><strong>立体尖猫耳 &amp; 异色瞳</strong>：顶层留空雕出真实凸起猫耳与粉色耳廓，左粉右金宝石异色瞳，搭配悬浮刘海与投影。</li>
           <li><strong>侧星发饰 &amp; 双丸子头</strong>：左侧四角星发夹与双侧蓬松发髻立体浮雕，蓝紫→淡紫→樱粉无缝渐变长发。</li>
           <li><strong>露腰分体星夜礼服</strong>：挂脖星饰与褶皱胸衣外扩，中腰内凹呈现真实 3D 露腹层次，不对称星空裙摆配白蕾丝衬裙。</li>
-          <li><strong>分体喇叭袖 &amp; 渐变尾巴</strong>：露肩→立体白荷叶袖口→蝴蝶结喇叭袖→纤细手腕；背后双星蝴蝶结下垂蓬松蓝粉渐变尾。</li>
+          <li><strong>分体喇叭袖 &amp; 燕尾星蝶结</strong>：露肩→立体白荷叶袖口→暗蓝蝴蝶结喇叭袖→纤细手腕；背后双星蝴蝶结配对称燕尾下摆与白蕾丝衬裙（无尾清爽设计）。</li>
           <li><strong>腿环与泡泡袜厚底鞋</strong>：右腿不对称星空腿环，外凸堆堆白袜配藏蓝袜边、脚踝蝴蝶结与幻彩厚底玛丽珍鞋。</li>
         </ul>
       </section>

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Starry Catgirl Minecraft Skin Generator & True-3D Turnaround Renderer
+Starry Catgirl Minecraft Skin Generator & True-3D Turnaround Renderer (v2 — No Tail, High-Craft Anime Polish)
 Generates standard 64x64 Minecraft skins (Slim/Alex primary + Classic/Steve variant)
-with rich 3D second-layer sculpting, hue-shifted anime shading, and baked ambient occlusion.
+with sculpted 3D outer layers, silky angel-halo hair shading, luminous heterochromia eyes,
+haute-couture starry navy & lace outfit, and clean zero-noise pixel artistry.
 """
 
 from __future__ import annotations
@@ -24,81 +25,76 @@ def hx(code: str, a: int = 255) -> RGBA:
 
 
 # =============================================================================
-# CURATED HUE-SHIFTED ANIME PALETTE (refined for high clarity & vibrant glow)
+# REFINED HUE-SHIFTED ANIME PALETTE (softer porcelain skin, richer navy, silkier hair)
 # =============================================================================
 P: Dict[str, RGBA] = {
     ".": (0, 0, 0, 0),  # Transparent (outer layers only)
-    # --- Hair: Crown Periwinkle Blue ---
-    "H0": hx("#DCE5FF"),  # Specular crown halo highlight
-    "H1": hx("#B4C2FF"),  # Bright periwinkle
-    "H2": hx("#8F9CF2"),  # Mid periwinkle blue
-    "H3": hx("#707BD9"),  # Shaded periwinkle
-    "H4": hx("#535BB5"),  # Deep indigo hair shadow
-    "H5": hx("#3B408C"),  # Darkest hair crease
+    # --- Hair: Crown Periwinkle Blue (smooth silk gradation) ---
+    "H0": hx("#E3EAFF"),  # Luminous angel-halo highlight
+    "H1": hx("#BBC8FF"),  # Bright pastel periwinkle
+    "H2": hx("#93A0F5"),  # Main dreamy periwinkle
+    "H3": hx("#747FDE"),  # Soft indigo-blue shade
+    "H4": hx("#565EBA"),  # Deep parting / strand shadow
     # --- Hair: Mid Lavender-Violet ---
-    "L0": hx("#EAE0FF"),  # Lavender specular highlight
-    "L1": hx("#C9B6FD"),  # Bright pastel lavender
-    "L2": hx("#AA92F2"),  # Mid lavender-violet
-    "L3": hx("#886ED6"),  # Shaded violet
-    "L4": hx("#654CB3"),  # Deep royal violet shadow
+    "L0": hx("#EFE6FF"),  # Silky lavender sheen
+    "L1": hx("#D0BEFF"),  # Bright pastel lavender
+    "L2": hx("#AF97F6"),  # Main lavender-violet
+    "L3": hx("#8C72DB"),  # Shaded violet
+    "L4": hx("#6A51BA"),  # Deep violet crease
     # --- Hair: Lower Wavy Tips Sakura-Lilac Pink ---
-    "P0": hx("#FFECFF"),  # Pale pink-white sheen
-    "P1": hx("#F6CAFC"),  # Soft sakura-lilac
-    "P2": hx("#E19FF6"),  # Vivid lilac-pink
-    "P3": hx("#BE7AE0"),  # Orchid shade
-    "P4": hx("#9658BF"),  # Deep orchid shadow
-    # --- Hair: Inner Icy-Blue Strands (matches reference inner hair glow) ---
-    "C1": hx("#C2EEFF"),  # Icy cyan highlight
-    "C2": hx("#90CCF8"),  # Soft sky-blue inner hair
-    "C3": hx("#6BA3DF"),  # Shaded blue inner hair
-    # --- Cat Ears Inner Pink ---
-    "E1": hx("#FFE3F1"),  # Soft pink inner ear highlight
-    "E2": hx("#F2B8D6"),  # Pink inner ear mid
-    "E3": hx("#D68EB5"),  # Inner ear shadow
-    # --- Porcelain Anime Skin (warm rose-peach shading) ---
-    "S0": hx("#FFF8F5"),  # Bright porcelain highlight
-    "S1": hx("#FDECE6"),  # Main fair skin
-    "S2": hx("#F4D4CC"),  # Soft warm shade
-    "S3": hx("#E6B9B2"),  # Subtle AO under bangs / clothes
-    "S4": hx("#D09C98"),  # Deeper AO crease
-    "SB": hx("#FBBECF"),  # Cute rosy cheek blush
-    # --- Heterochromia Eyes (jewel-bright!) ---
-    # Character's Right Eye (viewer's LEFT): Rose-Magenta Pink
-    "EP": hx("#C02070"),  # Upper rich berry-magenta iris
-    "Ep": hx("#FF7CC4"),  # Lower luminous pink iris
-    # Character's Left Eye (viewer's RIGHT): Golden-Amber Yellow
-    "EY": hx("#D48512"),  # Upper rich honey-amber iris
-    "Ey": hx("#FFE96B"),  # Lower luminous lemon-gold iris
-    # Eye whites & lash accents
-    "EW": hx("#FFFFFF"),  # Bright lower sclera
-    "Ew": hx("#E8EDF8"),  # Soft upper shaded sclera
-    # --- Outfit: Dark Starry Navy-Indigo Fabric ---
-    "N0": hx("#59569E"),  # Satin indigo highlight
-    "N1": hx("#3E3B78"),  # Light navy-violet
-    "N2": hx("#2A2759"),  # Primary midnight navy
-    "N3": hx("#1D1A42"),  # Deep fold shadow
-    "N4": hx("#13112E"),  # Darkest navy crease
-    # --- Outfit: Iridescent Prism (Stars, Waistband, Platforms) ---
-    "I0": hx("#FFFFFF"),  # Pure star core gleam
-    "I1": hx("#B2ECFF"),  # Prism icy cyan
-    "I2": hx("#BFB4FF"),  # Prism periwinkle-lavender
-    "I3": hx("#F5BCFF"),  # Prism pastel pink
-    "I4": hx("#8C80DE"),  # Prism mid-violet shade
-    "I5": hx("#6258AE"),  # Prism deep metallic rim
-    # --- Outfit: Pure Lace White (Ruffles, Petticoat, Slouch Leg Warmers) ---
-    "W0": hx("#FFFFFF"),  # Crisp sunlit white
-    "W1": hx("#F2F5FF"),  # Soft pearl white
-    "W2": hx("#DCE1F8"),  # Mid lavender-white
-    "W3": hx("#B9C1E6"),  # Crease / ruffle shadow
-    "W4": hx("#969FC9"),  # Deep slouch / pleat shadow
-    # --- Metallic Champagne-Gold Trim & Chains ---
-    "G0": hx("#FFF7DE"),  # Bright gold glint
-    "G1": hx("#ECD8AC"),  # Champagne gold trim
-    "G2": hx("#BEA78B"),  # Shaded gold / chain
-    # --- Ribbon Bows (Dusty Violet-Navy) ---
-    "B1": hx("#746ABC"),  # Bow highlight
-    "B2": hx("#4E458E"),  # Bow mid
-    "B3": hx("#312A66"),  # Bow shadow
+    "P0": hx("#FFF0FF"),  # Luminous pastel pink-white highlight
+    "P1": hx("#F9D0FD"),  # Soft sakura-lilac
+    "P2": hx("#E6A6F8"),  # Vivid dreamy lilac-pink
+    "P3": hx("#C482E4"),  # Orchid shade
+    # --- Hair: Inner Icy-Sky Shimmer (subtle under-hair glow) ---
+    "C1": hx("#C8F0FF"),  # Icy pastel sky highlight
+    "C2": hx("#99D2FA"),  # Soft sky-blue inner strand
+    # --- Cat Ears Inner Soft Blush Pink ---
+    "E1": hx("#FFE8F4"),  # Pale sakura-pink ear highlight
+    "E2": hx("#F6BFD9"),  # Soft pink inner ear
+    # --- Silky Fair Porcelain Skin (delicate, creamy, non-muddy!) ---
+    "S0": hx("#FFF9F7"),  # Porcelain highlight (nose, collarbone, knees)
+    "S1": hx("#FFF0EB"),  # Main creamy fair skin
+    "S2": hx("#F9DCD6"),  # Delicate peach-rose shading
+    "S3": hx("#EDC3BC"),  # Soft AO directly under bangs / bodice / skirt
+    "SB": hx("#FDC4D5"),  # Sweet sakura cheek blush
+    # --- Jewel Heterochromia Eyes ---
+    # Viewer's LEFT (char's right): Velvety Rose-Magenta Pink
+    "EP": hx("#BE2676"),  # Upper rich berry-magenta iris
+    "Ep": hx("#FF88CE"),  # Lower glowing sakura-pink iris
+    # Viewer's RIGHT (char's left): Sparkling Honey-Amber Gold
+    "EY": hx("#D18418"),  # Upper warm honey-amber iris
+    "Ey": hx("#FFEC75"),  # Lower luminous golden-lemon iris
+    # Eye whites (soft cool upper shadow + pure bright lower sclera)
+    "EW": hx("#FFFFFF"),  # Bright sclera
+    "Ew": hx("#ECEFF9"),  # Soft shaded upper sclera
+    # --- Outfit: Deep Starry Midnight Navy-Violet (high luxury contrast!) ---
+    "N0": hx("#56529E"),  # Satin specular fold highlight
+    "N1": hx("#3B3778"),  # Light midnight violet-navy
+    "N2": hx("#262356"),  # Primary starry midnight navy
+    "N3": hx("#1A173F"),  # Deep velvet pleat shadow
+    "N4": hx("#12102C"),  # Deepest crisp edge accent
+    # --- Outfit: Iridescent Prism (4-Point Stars, Sash, Holographic Platforms) ---
+    "I0": hx("#FFFFFF"),  # Pure diamond star core
+    "I1": hx("#B8EEFF"),  # Prism icy cyan
+    "I2": hx("#C6BAFF"),  # Prism pastel periwinkle
+    "I3": hx("#F7C2FF"),  # Prism sakura-lilac
+    "I4": hx("#9184E3"),  # Prism mid-violet
+    "I5": hx("#655AB5"),  # Prism deep metallic rim
+    # --- Outfit: Crisp Snow-Lace White (Ruffles, Petticoat, Slouch Leg Warmers) ---
+    "W0": hx("#FFFFFF"),  # Sunlit snow white
+    "W1": hx("#F4F6FF"),  # Soft pearl white
+    "W2": hx("#E0E5FA"),  # Cool lavender-white fold
+    "W3": hx("#C0C8EB"),  # Soft ruffle / slouch shadow
+    "W4": hx("#9EA7D1"),  # Deep pleat shadow
+    # --- Champagne-Gold Trim & Delicate Chains ---
+    "G0": hx("#FFF8E0"),  # Gold sparkle highlight
+    "G1": hx("#EFDCA8"),  # Soft champagne gold
+    "G2": hx("#C5AF8E"),  # Shaded metallic trim
+    # --- Dusty Violet Ribbon Bows ---
+    "B1": hx("#7A70C4"),  # Bow silk highlight
+    "B2": hx("#534996"),  # Bow mid
+    "B3": hx("#332B6B"),  # Bow deep fold
 }
 
 
@@ -144,73 +140,72 @@ def expand_3_to_4(grid: List[List[str]]) -> List[List[str]]:
 # =============================================================================
 def paint_head(img: Image.Image) -> None:
     # --- HEAD BASE (0, 0) ---
-    # Top (8, 0) 8x8: Periwinkle-blue crown with luminous curved hair halo!
+    # Top (8, 0) 8x8: Silky curved angel-halo crown shading (clean concentric flow!)
     head_top = parse_grid([
         "H3 H2 H2 H3 H3 H2 H2 H3",
         "H2 H1 H1 H2 H2 H1 H1 H2",
         "H1 H0 H0 H1 H1 H0 H0 H1",
-        "H1 H1 H2 H3 H3 H2 H1 H1",
+        "H2 H1 H2 H3 H3 H2 H1 H2",
         "H2 H1 H1 H2 H2 H1 H1 H2",
         "H2 H2 H1 H1 H1 H1 H2 H2",
         "H3 H2 H2 H1 H1 H2 H2 H3",
         "H3 H3 H2 H2 H2 H2 H3 H3",
     ], 8, 8)
 
-    # Bottom (16, 0) 8x8: Fair chin underside + soft lavender nape shadow
+    # Bottom (16, 0) 8x8: Soft porcelain chin underside + lavender nape
     head_bottom = parse_grid([
-        "L3 S2 S2 S1 S1 S2 S2 L3",
-        "L3 S2 S1 S1 S1 S1 S2 L3",
-        "L3 S2 S1 S1 S1 S1 S2 L3",
-        "L3 S3 S2 S2 S2 S2 S3 L3",
-        "L4 L3 S3 S3 S3 S3 L3 L4",
-        "L4 L3 L3 L2 L2 L3 L3 L4",
+        "L2 S2 S1 S1 S1 S1 S2 L2",
+        "L2 S1 S1 S0 S0 S1 S1 L2",
+        "L2 S1 S1 S1 S1 S1 S1 L2",
+        "L3 S2 S2 S2 S2 S2 S2 L3",
+        "L3 L2 S2 S2 S2 S2 L2 L3",
+        "L3 L3 L2 L2 L2 L2 L3 L3",
+        "L3 L2 L2 L1 L1 L2 L2 L3",
         "L4 L3 L2 L2 L2 L2 L3 L4",
-        "L4 L3 L3 L3 L3 L3 L3 L4",
     ], 8, 8)
 
     # Front (8, 8) 8x8:
-    # - Soft bangs shadow on forehead (y=2..3) for lush 3D parallax under Hat bangs!
-    # - Luminous Heterochromia Eyes (y=4..5): Viewer's LEFT = Pink/Magenta, RIGHT = Honey-Gold!
-    # - Soft rosy cheek blush (SB) & clean fair porcelain chin (y=6..7)
+    # - Creamy fair anime face with ultra-clean shading & jewel heterochromia eyes!
+    # - Viewer's LEFT (x=1..2) = Rose-Magenta Pink; Viewer's RIGHT (x=5..6) = Honey-Amber Gold!
+    # - Soft forehead shadow under 3D bangs (y=2..3) + sweet rosy cheek blush (y=6)!
     head_front = parse_grid([
         "H3 H2 H1 H2 H2 H1 H2 H3",
-        "H2 H1 H2 H3 H3 H2 H1 H2",
-        "H3 H2 H3 S2 S2 H3 H2 H3",
+        "H2 H1 H0 H1 H1 H0 H1 H2",
+        "H3 H2 H2 S2 S2 H2 H2 H3",
         "L2 S2 S2 S1 S1 S2 S2 L2",
         "L2 Ew EP S0 S0 EY Ew L2",
         "L2 EW Ep S1 S1 Ey EW L2",
-        "L3 SB S1 S1 S1 S1 SB L3",
-        "L2 S2 S1 S1 S1 S1 S2 L2",
+        "L2 SB S1 S1 S1 S1 SB L2",
+        "L2 S2 S1 S0 S0 S1 S2 L2",
     ], 8, 8)
 
     # Right (0, 8) 8x8 (char's RIGHT; x=0=Back, x=7=Front):
-    # Smooth gradient periwinkle -> lavender with icy cyan inner streak & subtle fair ear/cheek peek
+    # Silky vertical hair locks + continuous curved angel-halo highlight across y=1..2!
     head_right = parse_grid([
-        "H3 H2 H2 H1 H1 H2 H2 H3",
-        "H2 H1 H0 H0 H1 H1 H2 H2",
-        "H2 H2 H1 H1 H2 H2 H3 H3",
-        "H3 H2 H2 L2 L2 L3 S2 L2",
-        "L3 H3 L1 L2 L3 S2 S1 L2",
-        "L2 L1 L2 C2 L3 S2 S2 L2",
-        "L2 L2 L1 C1 L2 L3 L3 L3",
-        "L3 L2 L1 L2 L2 L3 L2 L2",
+        "H3 H2 H2 H2 H2 H2 H2 H3",
+        "H2 H1 H0 H0 H1 H0 H1 H2",
+        "H2 H1 H1 H2 H1 H1 H2 H3",
+        "H3 H2 H2 L2 L2 L2 S2 L2",
+        "L3 L2 L1 L2 L2 S1 S1 L2",
+        "L2 L1 L2 C2 L2 S2 S1 L2",
+        "L2 L1 L2 C1 L1 L2 L2 L2",
+        "L3 L2 L1 L2 L2 L2 L2 L2",
     ], 8, 8)
 
     # Left (16, 8) 8x8 (char's LEFT; x=0=Front, x=7=Back)
     head_left = mirror_h(head_right)
 
     # Back (24, 8) 8x8 (x=0=Left, x=7=Right):
-    # CONTINUOUS gradient from periwinkle crown (y=0..3) -> silky lavender (y=4..7),
-    # seamlessly handing off into the torso back hair (lavender -> cyan -> sakura pink tips)!
+    # Silky smooth vertical hair sheen + continuous angel-halo band at y=1..2 -> flowing lavender!
     head_back = parse_grid([
-        "H3 H2 H2 H3 H3 H2 H2 H3",
-        "H2 H1 H0 H1 H1 H0 H1 H2",
-        "H2 H1 H1 H2 H2 H1 H1 H2",
+        "H3 H2 H2 H2 H2 H2 H2 H3",
+        "H2 H1 H0 H0 H0 H0 H1 H2",
+        "H2 H1 H1 H1 H1 H1 H1 H2",
         "H3 H2 H1 H2 H2 H1 H2 H3",
-        "L3 H2 L1 L2 L2 L1 H2 L3",
-        "L2 L1 L2 L3 L3 L2 L1 L2",
-        "L2 L2 C2 L1 L1 C2 L2 L2",
-        "L3 L2 L1 L2 L2 L1 L2 L3",
+        "L2 L1 L1 L2 L2 L1 L1 L2",
+        "L2 L1 L2 L1 L1 L2 L1 L2",
+        "L2 L1 C2 L1 L1 C2 L1 L2",
+        "L2 L1 L1 L2 L2 L1 L1 L2",
     ], 8, 8)
 
     blit_face(img, 8, 0, head_top, True)
@@ -220,80 +215,82 @@ def paint_head(img: Image.Image) -> None:
     blit_face(img, 16, 8, head_left, True)
     blit_face(img, 24, 8, head_back, True)
 
-    # --- HEAD OUTER / HAT (32, 0) — TRUE 3D SCULPTING (+0.5px ALL AROUND!) ---
+    # --- HEAD OUTER / HAT (32, 0) — CLEAN 3D SCULPTING (+0.5px ALL AROUND!) ---
     # 1. Top (40, 0) 8x8:
-    #    - Pointed triangular 3D CAT EARS on left & right ridges (x=1 & x=6), NO floating bridge in front!
-    #    - Clean transparent center crown so both cat ears stand proud above the head silhouette!
+    #    - Clean protruding pointed 3D CAT EAR ridges at x=1 & x=6 (y=3..7), open center crown!
     hat_top = parse_grid([
         ".  .  .  .  .  .  .  . ",
         ".  .  .  .  .  .  .  . ",
         ".  H3 .  .  .  .  H3 . ",
         ".  H2 .  .  .  .  H2 . ",
         ".  H1 .  .  .  .  H1 . ",
+        ".  H0 .  .  .  .  H0 . ",
         ".  H1 .  .  .  .  H1 . ",
-        ".  H2 .  .  .  .  H2 . ",
         ".  H1 .  .  .  .  H1 . ",
     ], 8, 8)
 
     # 2. Front (40, 8) 8x8:
-    #    - POINTED TRIANGULAR 3D CAT EARS at top-left (x=0..2) & top-right (x=5..7) with luminous PINK inner ears (E1)!
-    #    - Wispy M-shaped 3D bangs (y=2..3) overhanging forehead cleanly above big heterochromia eyes!
-    #    - Glowing 4-point iridescent STAR HAIRPIN tucked on viewer's RIGHT (x=6..7, y=2..4) below left ear!
-    #    - Long soft lavender->pink cheek framing locks (x=0 & x=7, y=4..7)!
+    #    - Adorable symmetrical POINTED 3D CAT EARS (y=0..1) with soft pastel pink inner ears (E1)!
+    #    - Soft, UNOBSTRUCTED wispy M-shaped anime bangs (y=2, delicate center wisp at x=3..4 y=3)
+    #      leaving BOTH heterochromia eyes wide open and sparkling!
+    #    - Luminous 4-point star hairpin tucked gracefully on viewer's RIGHT temple (x=6..7, y=2..3)!
+    #    - Silky periwinkle -> lavender -> pastel sakura-pink cheek framing locks (x=0 & x=7, y=3..7)!
     hat_front = parse_grid([
         ".  H1 .  .  .  .  H1 . ",
         "H1 E1 H2 .  .  H2 E1 H1",
-        "H2 H1 H1 H0 H1 H2 I1 I0",
-        "L1 H2 .  H2 .  .  I0 I2",
-        "L2 .  .  .  .  .  I3 L2",
+        "H2 H1 H0 H1 H0 H1 I1 I0",
+        "L1 .  .  H1 .  .  .  I2",
+        "L2 .  .  .  .  .  .  L2",
         "L1 .  .  .  .  .  .  L1",
         "P2 .  .  .  .  .  .  P2",
         "P1 .  .  .  .  .  .  P1",
     ], 8, 8)
 
     # 3. Right (32, 8) 8x8 (char's RIGHT; x=0=Back, x=7=Front):
-    #    - Tapered cat ear profile (y=1) + cute swirled 3D Side Hair Bun (丸子头) at x=1..3, y=2..4!
+    #    - Sculpted cat ear profile (y=1) + cute rounded swirled 3D Side Hair Bun (x=1..3, y=2..4)!
+    #    - Graceful silky cheek & back framing locks!
     hat_right = parse_grid([
         ".  .  .  .  .  .  .  . ",
         ".  .  H3 H2 H1 H0 H1 H1",
-        "H3 H1 H0 H2 .  .  H2 H2",
-        "H2 H0 H2 H1 .  .  L2 L1",
+        "H3 H1 H0 H1 .  .  H1 H2",
+        "H2 H0 H1 H2 .  .  .  L1",
         "L3 H2 H1 H3 .  .  .  L2",
         "L2 L1 .  .  .  .  .  L1",
-        "L2 L1 L2 .  .  .  .  P2",
-        "L1 .  L2 .  .  .  .  P1",
+        "L1 L2 .  .  .  .  .  P2",
+        "L2 .  .  .  .  .  .  P1",
     ], 8, 8)
 
     # 4. Left (48, 8) 8x8 (char's LEFT; x=0=Front, x=7=Back):
-    #    - Tapered cat ear profile (y=1) + CRISP 4-POINT IRIDESCENT STAR HAIRPIN (x=0..2, y=1..4)!
-    #    - Swirled 3D Side Hair Bun behind the star (x=4..6, y=2..4)!
+    #    - Sculpted cat ear profile (y=1)
+    #    - CRYSTAL-CLEAR 4-POINT IRIDESCENT STAR HAIR ORNAMENT (x=0..2, y=1..3: I0 center, I1/I2/I3 points)!
+    #    - Cute rounded swirled 3D Side Hair Bun behind star (x=4..6, y=2..4)!
     hat_left = parse_grid([
         ".  .  .  .  .  .  .  . ",
-        "H1 I1 H0 H1 H2 H3 .  . ",
-        "I0 I0 I2 .  H2 H0 H1 H3",
-        "I2 I1 I3 .  H1 H2 H0 H2",
-        "L2 I2 .  .  H3 H1 H2 L3",
+        "H1 I1 H1 H2 H3 .  .  . ",
+        "I0 I0 I1 .  H1 H0 H1 H3",
+        "I2 I3 .  .  H2 H1 H0 H2",
+        "L2 .  .  .  H3 H1 H2 L3",
         "L1 .  .  .  .  .  L1 L2",
-        "P2 .  .  .  .  L2 L1 L2",
-        "P1 .  .  .  .  L2 .  L1",
+        "P2 .  .  .  .  .  L2 L1",
+        "P1 .  .  .  .  .  .  L2",
     ], 8, 8)
 
     # 5. Back (56, 8) 8x8 (x=0=Left, x=7=Right):
-    #    - Pointed triangular backs of raised Cat Ears (x=0..2 & x=5..7, y=0..1)
-    #    - Protruding side bun edges (x=0 & x=7, y=2..4)
-    #    - Continuous periwinkle->lavender 3D layered strands flowing cleanly into torso back hair!
+    #    - Symmetrical pointed triangular backs of raised 3D Cat Ears (y=0..1)
+    #    - Soft swirled side bun silhouettes (x=0 & x=7, y=2..4)
+    #    - Ultra-silky continuous vertical 3D hair locks with gentle scalloped bottom tips!
     hat_back = parse_grid([
         ".  H2 .  .  .  .  H2 . ",
         "H2 H1 H2 .  .  H2 H1 H2",
-        "H0 H2 H1 H0 H0 H1 H2 H0",
-        "H2 H1 H2 H1 H1 H2 H1 H2",
-        "L2 L1 .  L2 L2 .  L1 L2",
-        "L1 L2 L1 .  .  L1 L2 L1",
+        "H1 H0 H0 H1 H1 H0 H0 H1",
+        "H2 H1 H1 H2 H2 H1 H1 H2",
+        "L2 L1 L0 L1 L1 L0 L1 L2",
+        "L1 L2 L1 L0 L0 L1 L2 L1",
         "L2 L1 L2 L1 L1 L2 L1 L2",
-        "L1 .  L2 L1 L1 L2 .  L1",
+        "L1 .  L1 L2 L2 L1 .  L1",
     ], 8, 8)
 
-    # 6. Bottom (48, 0) 8x8: clean open chin, only subtle back/side hair rim
+    # 6. Bottom (48, 0) 8x8: clean open chin, subtle side/back lock tips
     hat_bottom = parse_grid([
         ".  .  .  .  .  .  .  . ",
         ".  .  .  .  .  .  .  . ",
@@ -302,7 +299,7 @@ def paint_head(img: Image.Image) -> None:
         ".  .  .  .  .  .  .  . ",
         "P2 .  .  .  .  .  .  P2",
         "P1 .  .  .  .  .  .  P1",
-        "L1 L2 .  L2 L2 .  L2 L1",
+        "L1 L2 .  L1 L1 .  L2 L1",
     ], 8, 8)
 
     blit_face(img, 40, 0, hat_top, False)
@@ -314,15 +311,15 @@ def paint_head(img: Image.Image) -> None:
 
 
 # =============================================================================
-# 2. BODY / TORSO (BASE 8x12x4 + JACKET 3D OUTER 8x12x4)
+# 2. BODY / TORSO (BASE 8x12x4 + JACKET 3D OUTER 8x12x4 — CLEAN HAUTE-COUTURE, NO TAIL!)
 # =============================================================================
 def paint_body(img: Image.Image) -> None:
     # --- BODY BASE (16, 16) ---
     body_top = parse_grid([
-        "S2 S2 L3 L2 L2 L3 S2 S2",
-        "S1 S2 N2 N1 N1 N2 S2 S1",
-        "S1 S1 N2 N3 N3 N2 S1 S1",
-        "S2 S1 S2 N2 N2 S2 S1 S2",
+        "S2 S1 L2 L1 L1 L2 S1 S2",
+        "S1 S1 N2 N1 N1 N2 S1 S1",
+        "S1 S0 N2 N3 N3 N2 S0 S1",
+        "S2 S1 S1 N2 N2 S1 S1 S2",
     ], 8, 4)
 
     body_bottom = parse_grid([
@@ -332,72 +329,65 @@ def paint_body(img: Image.Image) -> None:
         "W2 N2 N2 N3 N3 N2 N2 W2",
     ], 8, 4)
 
-    # Front (20, 20) 8x12 — Clean, crisp color grouping & lush bodice/midriff/skirt silhouette!
-    # y=0: Dark navy halter collar + fair shoulders
-    # y=1: Cutout diamond chest keyhole (S0/S1) framed by navy halter straps
-    # y=2: Dark navy sweetheart bodice with crisp white ruffle rim
-    # y=3..4: Smooth iridescent lilac-cyan waistband + central star backing
-    # y=5..6: CLEAN EXPOSED PORCELAIN MIDRIFF (with soft bodice AO shadow on y=5!)
-    # y=7: Crisp dark navy waist belt with gold trim
-    # y=8..11: Clean asymmetric dark navy overskirt (left) + fluffy white pleated petticoat (right)!
+    # Front (20, 20) 8x12 — Ultra-clean, elegant silhouette & smooth fabric pleats!
     body_front = parse_grid([
         "S2 S1 N2 N1 N1 N2 S1 S2",
-        "S1 S1 N1 S0 S0 N1 S1 S1",
+        "S1 S0 N1 S0 S0 N1 S0 S1",
         "S2 N2 N1 W0 W0 N1 N2 S2",
         "S2 N2 I4 I2 I2 I4 N2 S2",
-        "S3 N3 I3 I1 I1 I3 N3 S3",
-        "S3 S2 S2 S1 S1 S2 S2 S3",
-        "S2 S1 S1 S0 S0 S1 S1 S2",
+        "S2 N3 I3 I1 I1 I3 N3 S2",
+        "S2 S2 S2 S1 S1 S2 S2 S2",
+        "S2 S1 S0 S0 S0 S0 S1 S2",
         "N3 N2 N1 N2 N2 N1 N2 N3",
-        "N2 N1 N2 N2 N1 N2 W2 W1",
-        "N2 N1 N2 N1 N2 W1 W0 W1",
-        "N3 N2 N1 G1 W2 W0 W1 W0",
-        "W2 N2 G1 W1 W0 W1 W0 W2",
+        "N2 N1 N2 N2 N1 N2 W1 W0",
+        "N2 N1 N3 N2 N1 W1 W0 W1",
+        "N3 N2 N1 G1 W1 W0 W1 W0",
+        "W1 N2 G1 W0 W1 W0 W1 W2",
     ], 8, 12)
 
     body_right = parse_grid([
         "S2 S1 S1 S2",
-        "S2 S1 S1 S1",
+        "S1 S0 S1 S1",
         "N3 N2 N2 S2",
         "N3 I4 I4 S2",
-        "N3 I3 N3 S3",
-        "S3 S2 S2 S3",
-        "S3 S2 S1 S2",
+        "N3 I3 N3 S2",
+        "S2 S2 S2 S2",
+        "S2 S1 S0 S2",
         "N3 N2 N2 N3",
         "N3 N2 N1 N2",
         "N3 N2 N1 N2",
         "N3 N2 N2 N3",
-        "W2 W1 N2 W2",
+        "W2 W1 N2 W1",
     ], 4, 12)
 
     body_left = parse_grid([
         "S2 S1 S1 S2",
-        "S1 S1 S1 S2",
+        "S1 S1 S0 S1",
         "S2 N2 N2 N3",
         "S2 I4 I4 N3",
-        "S3 N3 I3 N3",
-        "S3 S2 S2 S3",
-        "S2 S1 S2 S3",
+        "S2 N3 I3 N3",
+        "S2 S2 S2 S2",
+        "S2 S0 S1 S2",
         "N3 N2 N2 N3",
-        "W1 W2 N2 N3",
+        "W0 W1 N2 N3",
         "W1 W0 N2 N3",
         "W0 W1 N2 N3",
         "W2 W1 W2 W2",
     ], 4, 12)
 
-    # Back (32, 20) 8x12 — Clean dark navy back bodice + white ruffled back skirt (tail floats on Jacket layer!)
+    # Back (32, 20) 8x12 — Clean symmetrical dark-navy back bodice + snow-white pleated petticoat!
     body_back = parse_grid([
         "S2 S1 N2 N1 N1 N2 S1 S2",
-        "S1 S2 N2 N1 N1 N2 S2 S1",
+        "S1 S1 N2 N1 N1 N2 S1 S1",
         "N3 N2 N1 N2 N2 N1 N2 N3",
         "N3 N2 I4 I2 I2 I4 N2 N3",
         "N3 S2 N3 I3 I3 N3 S2 N3",
-        "S3 S2 N3 N2 N2 N3 S2 S3",
-        "S3 S2 N2 N1 N1 N2 S2 S3",
+        "S2 S1 N3 N2 N2 N3 S1 S2",
+        "S2 S1 N2 N1 N1 N2 S1 S2",
         "N3 N2 N1 N2 N2 N1 N2 N3",
         "N2 N1 N2 N1 N1 N2 N1 N2",
         "N2 N2 N1 N2 N2 N1 N2 N2",
-        "W2 N2 N1 W2 W2 N1 N2 W2",
+        "W2 N2 N1 W1 W1 N1 N2 W2",
         "W1 W0 W1 W0 W0 W1 W0 W1",
     ], 8, 12)
 
@@ -408,7 +398,7 @@ def paint_body(img: Image.Image) -> None:
     blit_face(img, 28, 20, body_left, True)
     blit_face(img, 32, 20, body_back, True)
 
-    # --- BODY OUTER / JACKET (16, 32) — CRISP 3D OUTFIT SCULPTING (+0.28px) ---
+    # --- BODY OUTER / JACKET (16, 32) — CLEAN 3D HAUTE-COUTURE LAYERING (+0.28px) ---
     jacket_top = parse_grid([
         ".  L2 L1 L2 L2 L1 L2 . ",
         ".  .  N1 W0 W0 N1 .  . ",
@@ -418,23 +408,24 @@ def paint_body(img: Image.Image) -> None:
 
     jacket_bottom = parse_grid([". . . . . . . ."] * 4, 8, 4)
 
-    # Front (20, 36) 8x12 — Super clean, readable, boutique anime detailing!
-    # - y=0..1: Raised halter collar + gleaming tiny 4-point star
-    # - y=2: 3D white lace sweetheart neckline
-    # - y=3..4: 3D iridescent sash + bright centered 4-point star emblem
-    # - y=5..6: COMPLETELY OPEN RECESSED MIDRIFF (side coat edges frame waist!)
-    # - y=7: Crisp waistband with centered star buckle & delicate gold accent
-    # - y=8..11: Clean dark navy overskirt flap (viewer's left) + gold hem + ONE crisp glowing 4-point star (viewer's right)!
+    # Front (20, 36) 8x12 — Crisp, uncluttered luxury detailing!
+    # - y=0..1: Raised dark halter collar + white top trim + pure white-cyan diamond gem
+    # - y=2: 3D snow-white lace sweetheart neckline
+    # - y=3..4: Smooth iridescent waist sash + centered glowing 4-point star emblem
+    # - y=5..6: CLEAN RECESSED EXPOSED MIDRIFF framed by slender navy waist curves
+    # - y=7: Crisp midnight-navy waistband with center star clasp & dainty gold trim
+    # - y=8..11: Velvety dark-navy asymmetric overskirt with clean diagonal gold hem (left)
+    #            + ONE sparkling crisp 4-point star ornament floating over white petticoat (right)!
     jacket_front = parse_grid([
-        ".  .  N1 W0 W0 N1 .  . ",
-        ".  .  N2 I0 I1 N2 .  . ",
+        ".  .  N2 N1 N1 N2 .  . ",
+        ".  .  N1 I0 I1 N1 .  . ",
         ".  W0 W1 N1 N1 W1 W0 . ",
         ".  N2 I2 I0 I0 I2 N2 . ",
         "N2 I4 I1 I2 I2 I1 I4 N2",
         "N2 .  .  .  .  .  .  N2",
         ".  .  .  .  .  .  .  . ",
         "N2 N1 G1 I0 I0 G1 N1 N2",
-        "N1 N2 G2 N1 N1 G2 I1 N1",
+        "N1 N2 N2 N1 N1 N2 I1 . ",
         "N2 N1 N2 G1 .  I2 I0 I2",
         "N1 N2 N1 G0 .  .  I3 . ",
         ".  N1 G1 .  .  .  .  . ",
@@ -450,9 +441,9 @@ def paint_body(img: Image.Image) -> None:
         ".  .  .  N2",
         ".  .  .  . ",
         "N2 N1 N2 N2",
-        "N1 G1 N2 N1",
+        "N1 N2 N2 N1",
         "N2 N1 N2 N2",
-        "I2 N2 N1 N1",
+        "G1 N2 N1 N1",
         "N2 .  .  . ",
     ], 4, 12)
 
@@ -466,30 +457,29 @@ def paint_body(img: Image.Image) -> None:
         "N2 .  .  . ",
         ".  .  .  . ",
         "N2 N2 N1 N2",
-        "N1 N2 G1 N1",
+        ".  N2 N2 N1",
         "I2 .  N1 N2",
-        ".  .  N2 I2",
+        ".  .  N2 G1",
         ".  .  .  N2",
     ], 4, 12)
 
-    # Back (32, 36) 8x12 (x=0=Left, x=7=Right):
-    # - y=0..5: SEAMLESS CONTINUATION OF HEAD HAIR!
-    #           Starts at lavender (L2/L1) matching head_back y=7 -> icy cyan inner peeks (C1/C2) -> lush sakura-pink wavy curls (P1/P0/P2)!
-    # - y=6..9: ICONIC LARGE DOUBLE 4-POINT IRIDESCENT BACK STAR & DARK NAVY SWALLOWTAIL BOW!
-    # - y=10..11: 3D FLUFFY TAIL ROOT aligned cleanly at x=4..6 directly above Right Leg Back (x=0..2)!
+    # Back (32, 36) 8x12 (x=0=Left, x=7=Right) — TAIL COMPLETELY REMOVED!
+    # - y=0..5: SILKY FLOWING 3D WAVY LONG HAIR (lavender -> icy inner sheen -> sakura-pink wavy tips!)
+    # - y=6..10: SYMMETRICAL LARGE IRIDESCENT DOUBLE 4-POINT STAR BOW & DARK NAVY SWALLOWTAIL COAT SPLIT!
+    # - y=10..11: Open inverted-V swallowtail hem revealing the crisp snow-white ruffled petticoat beneath!
     jacket_back = parse_grid([
         "L2 L1 L0 L1 L1 L0 L1 L2",
         "L1 L2 L1 C1 C1 L1 L2 L1",
         "L2 P2 L1 C2 C2 L1 P2 L2",
         "P2 P1 L2 P2 P2 L2 P1 P2",
         "P1 P0 P2 P1 P1 P2 P0 P1",
-        "P2 P1 .  .  .  .  P1 P2",
+        "P1 P2 .  .  .  .  P2 P1",
         ".  .  .  I1 I1 .  .  . ",
         "N2 .  I2 I0 I0 I2 .  N2",
-        "N1 I4 I3 I1 I1 I3 I4 N1",
-        "N2 N1 .  I0 I0 .  N1 N2",
-        "N1 .  .  .  L1 H1 L2 N1",
-        ".  .  .  .  H2 C1 L1 . ",
+        "N1 N2 I3 I1 I1 I3 N2 N1",
+        "N2 N1 G1 I0 I0 G1 N1 N2",
+        "N1 N2 G0 .  .  G0 N2 N1",
+        "N2 G1 .  .  .  .  G1 N2",
     ], 8, 12)
 
     blit_face(img, 20, 32, jacket_top, False)
@@ -501,7 +491,7 @@ def paint_body(img: Image.Image) -> None:
 
 
 # =============================================================================
-# 3. ARMS (SLIM 3x12x4 OR CLASSIC 4x12x4 + 3D DETACHED BELL SLEEVES)
+# 3. ARMS (SLIM 3x12x4 OR CLASSIC 4x12x4 + SLEEK 3D DETACHED BELL SLEEVES)
 # =============================================================================
 def paint_arms(img: Image.Image, slim: bool = True) -> None:
     ra_top = parse_grid([
@@ -578,7 +568,7 @@ def paint_arms(img: Image.Image, slim: bool = True) -> None:
         "S2 S2 S2 S2",
     ], 4, 12)
 
-    # --- 3D DETACHED BELL SLEEVE (clean satin navy + gold edge + purple bow + crisp star + flared white ruffle!) ---
+    # --- 3D DETACHED BELL SLEEVE (sleek satin navy + crisp white ruffles + bow + glowing star!) ---
     ras_top = parse_grid([". . ."] * 4, 3, 4)
     ras_bottom = parse_grid([". . ."] * 4, 3, 4)
 
@@ -587,11 +577,11 @@ def paint_arms(img: Image.Image, slim: bool = True) -> None:
         ".  .  . ",
         "W1 W0 W1",
         "N2 N1 N2",
-        "N1 N2 N1",
-        "N2 N1 G1",
-        "I2 I0 I2",
-        "G1 I3 N2",
-        "W0 W1 W0",
+        "N2 N1 N2",
+        "N1 N2 N2",
+        "N2 I0 N1",
+        "G1 N2 N1",
+        "W0 W0 W1",
         "W1 .  W1",
         ".  .  . ",
         ".  .  . ",
@@ -602,11 +592,11 @@ def paint_arms(img: Image.Image, slim: bool = True) -> None:
         ".  .  . ",
         "W1 W0 W1",
         "N2 N1 N2",
-        "N1 N2 N1",
-        "G1 N1 N2",
         "N2 N1 N2",
-        "N1 G1 N2",
-        "W0 W1 W0",
+        "N2 N2 N1",
+        "N1 N2 N2",
+        "N1 N2 G1",
+        "W1 W0 W0",
         "W1 .  W1",
         ".  .  . ",
         ".  .  . ",
@@ -618,7 +608,7 @@ def paint_arms(img: Image.Image, slim: bool = True) -> None:
         "W1 W0 W0 W1",
         "N2 N1 N1 N2",
         "N2 B1 B2 N1",
-        "B2 B3 B1 N2",
+        "N2 B3 B1 N2",
         "N2 I2 I0 I2",
         "G1 N2 I1 G1",
         "W1 W0 W0 W0",
@@ -699,7 +689,7 @@ def paint_arms(img: Image.Image, slim: bool = True) -> None:
 
 
 # =============================================================================
-# 4. LEGS (RIGHT & LEFT 4x12x4 + 3D SKIRT, GARTER, TAIL, SLOUCH SOCKS, PLATFORMS)
+# 4. LEGS (RIGHT & LEFT 4x12x4 — NO TAIL, CLEAN SKIRT HEM, GARTER, SLOUCH SOCKS, PLATFORMS)
 # =============================================================================
 def paint_legs(img: Image.Image) -> None:
     leg_top = parse_grid([
@@ -718,15 +708,15 @@ def paint_legs(img: Image.Image) -> None:
 
     # --- RIGHT LEG BASE (0, 16) — viewer's LEFT (HAS THIGH GARTER!) ---
     rl_front = parse_grid([
-        "W2 W1 W0 W2",
+        "W2 W1 W0 W1",
         "S3 S2 S2 S3",
         "S2 S0 S1 S2",
         "N2 N1 I1 N2",
         "S2 S1 S0 S2",
         "S2 S0 S0 S2",
         "N2 N1 N1 N2",
-        "W2 W0 W1 W2",
-        "W3 W1 W0 W2",
+        "W1 W0 W0 W2",
+        "W2 W1 W0 W2",
         "W2 W1 W2 W3",
         "N2 N1 W0 N2",
         "I4 I2 I1 I3",
@@ -740,7 +730,7 @@ def paint_legs(img: Image.Image) -> None:
         "S2 S1 S1 S2",
         "S2 S1 S0 S2",
         "N2 N1 N1 N2",
-        "W2 W1 W0 W2",
+        "W2 W1 W0 W1",
         "W3 W2 W1 W2",
         "W2 B2 B1 W2",
         "N2 N1 N1 N2",
@@ -748,7 +738,7 @@ def paint_legs(img: Image.Image) -> None:
     ], 4, 12)
 
     rl_inner = parse_grid([
-        "W2 W1 W1 W2",
+        "W1 W1 W1 W2",
         "S3 S2 S2 S3",
         "S2 S1 S1 S2",
         "N2 N2 N2 N2",
@@ -763,21 +753,21 @@ def paint_legs(img: Image.Image) -> None:
     ], 4, 12)
 
     rl_back = parse_grid([
-        "W2 W0 W1 W2",
+        "W1 W0 W1 W2",
         "S3 S2 S2 S3",
         "S2 S1 S1 S2",
         "N2 N2 N1 N2",
         "S2 S1 S1 S2",
         "S2 S1 S1 S2",
         "N2 N2 N1 N2",
-        "W2 W1 W1 W2",
-        "W3 W2 W1 W3",
+        "W2 W1 W0 W2",
+        "W3 W2 W1 W2",
         "W3 W2 W1 W2",
         "N3 N2 N1 N2",
         "I4 I2 I1 I3",
     ], 4, 12)
 
-    # --- RIGHT LEG OUTER / 3D PANTS (0, 32) ---
+    # --- RIGHT LEG OUTER / 3D PANTS (0, 32) — NO TAIL! ---
     rlp_top = parse_grid([". . . ."] * 4, 4, 4)
     rlp_bottom = parse_grid([
         "I5 I2 I2 I5",
@@ -795,18 +785,18 @@ def paint_legs(img: Image.Image) -> None:
         ".  .  .  . ",
         ".  .  .  . ",
         "W1 W0 W0 W1",
-        "W2 W1 W0 W2",
-        "W0 W2 W1 W2",
+        "W2 W0 W1 W2",
+        "B2 W2 W1 W1",
         "N1 N1 I0 N1",
         "I4 I2 I1 I3",
     ], 4, 12)
 
     rlp_outer = parse_grid([
         "N2 N1 N1 N2",
-        "N1 I2 N2 N1",
-        "N2 I0 .  . ",
-        "G1 I3 .  N1",
-        "I1 .  .  . ",
+        "N1 G1 N2 N1",
+        "N2 I1 .  . ",
+        "G1 I0 .  N1",
+        "I2 .  .  . ",
         ".  .  .  . ",
         ".  .  .  . ",
         "W1 W0 I1 W1",
@@ -831,18 +821,18 @@ def paint_legs(img: Image.Image) -> None:
         "I3 I2 I2 I4",
     ], 4, 12)
 
-    # Right Leg Back: SEAMLESS 3D FLUFFY GRADIENT TAIL curving gracefully from torso back (x=0..2) -> icy cyan -> pastel pink tip!
+    # Right Leg Back — CLEAN SYMMETRICAL SKIRT HEM + THIGH GARTER (NO TAIL!)
     rlp_back = parse_grid([
-        "H2 C1 L1 N2",
-        "L2 C1 C2 N1",
-        ".  C2 C1 L1",
-        ".  C1 L1 P2",
-        ".  L2 P1 P0",
-        ".  .  P2 P1",
+        "W1 W0 N1 N2",
+        ".  W0 W1 G1",
+        ".  .  .  I1",
+        "N1 N2 N2 N1",
+        ".  .  .  . ",
+        ".  .  .  . ",
         ".  .  .  . ",
         "W1 W0 W0 W1",
         "W2 W1 W0 W2",
-        "W2 W2 W1 W1",
+        "W2 W2 W1 B2",
         "N1 N2 N1 N1",
         "I4 I2 I1 I3",
     ], 4, 12)
@@ -856,15 +846,15 @@ def paint_legs(img: Image.Image) -> None:
         "S2 S1 S0 S2",
         "S2 S0 S0 S2",
         "N2 N1 N1 N2",
-        "W2 W1 W0 W2",
-        "W2 W0 W1 W3",
+        "W2 W0 W0 W1",
+        "W2 W0 W1 W2",
         "W3 W2 W1 W2",
         "N2 W0 N1 N2",
         "I3 I1 I2 I4",
     ], 4, 12)
 
     ll_inner = parse_grid([
-        "W2 W1 W1 W2",
+        "W2 W1 W1 W1",
         "S3 S2 S2 S3",
         "S2 S1 S1 S2",
         "S2 S1 S1 S2",
@@ -886,7 +876,7 @@ def paint_legs(img: Image.Image) -> None:
         "S2 S1 S1 S2",
         "S2 S0 S1 S2",
         "N2 N1 N1 N2",
-        "W2 W0 W1 W2",
+        "W1 W0 W1 W2",
         "W2 W1 W2 W3",
         "W2 B1 B2 W2",
         "N2 N1 N1 N2",
@@ -894,15 +884,15 @@ def paint_legs(img: Image.Image) -> None:
     ], 4, 12)
 
     ll_back = parse_grid([
-        "W2 W1 W0 W2",
+        "W2 W1 W0 W1",
         "S3 S2 S2 S3",
         "S2 S1 S1 S2",
         "S2 S1 S1 S2",
         "S2 S1 S1 S2",
         "S2 S1 S1 S2",
         "N2 N1 N2 N2",
-        "W2 W1 W1 W2",
-        "W3 W1 W2 W3",
+        "W2 W0 W1 W2",
+        "W2 W1 W2 W3",
         "W2 W1 W2 W3",
         "N2 N1 N2 N3",
         "I3 I1 I2 I4",
@@ -914,22 +904,22 @@ def paint_legs(img: Image.Image) -> None:
 
     llp_front = parse_grid([
         "W0 W1 W0 N1",
-        "W1 W0 W1 I2",
+        "W1 W0 W1 G1",
         ".  .  .  . ",
         ".  .  .  . ",
         ".  .  .  . ",
         ".  .  .  . ",
         ".  .  .  . ",
         "W1 W0 W0 W1",
-        "W2 W0 W1 W2",
-        "W2 W1 W2 W0",
+        "W2 W1 W0 W2",
+        "W1 W1 W2 B2",
         "N1 I0 N1 N1",
         "I3 I1 I2 I4",
     ], 4, 12)
 
     llp_inner = parse_grid([
         "W0 W1 W1 W0",
-        "W1 .  W2 W1",
+        "W1 .  W2 W0",
         ".  .  .  . ",
         ".  .  .  . ",
         ".  .  .  . ",
@@ -943,11 +933,11 @@ def paint_legs(img: Image.Image) -> None:
     ], 4, 12)
 
     llp_outer = parse_grid([
-        "N1 N1 N2 N2",
-        "I2 N2 I2 N1",
-        ".  .  I0 N2",
-        ".  .  I3 G1",
-        ".  .  .  I1",
+        "N2 N1 N1 N2",
+        "N1 N2 G1 N1",
+        ".  .  I1 N2",
+        ".  .  I0 G1",
+        ".  .  .  I2",
         ".  .  .  . ",
         ".  .  .  . ",
         "W1 I1 W0 W1",
@@ -957,17 +947,18 @@ def paint_legs(img: Image.Image) -> None:
         "I4 I1 I2 I3",
     ], 4, 12)
 
+    # Left Leg Back — Symmetrical skirt hem & swallowtail ribbon mirror of Right Leg Back!
     llp_back = parse_grid([
         "N2 N1 W0 W1",
-        "N1 W1 W0 . ",
-        ".  .  .  . ",
+        "G1 W1 W0 . ",
+        "I1 .  .  . ",
         ".  .  .  . ",
         ".  .  .  . ",
         ".  .  .  . ",
         ".  .  .  . ",
         "W1 W0 W0 W1",
         "W2 W0 W1 W2",
-        "W1 W1 W2 W2",
+        "B2 W1 W2 W2",
         "N1 N1 N2 N1",
         "I3 I1 I2 I4",
     ], 4, 12)
@@ -1049,22 +1040,16 @@ def build_mc_part_quads(
     z0, z1 = cz - hz_, cz + hz_
 
     faces = [
-        # Front (+Z)
         (np.array([[x0, y1, z1], [x1, y1, z1], [x1, y0, z1], [x0, y0, z1]], dtype=np.float64),
          (u + D, v + D, u + D + W, v + D + H)),
-        # Back (-Z)
         (np.array([[x1, y1, z0], [x0, y1, z0], [x0, y0, z0], [x1, y0, z0]], dtype=np.float64),
          (u + D + W + D, v + D, u + D + W + D + W, v + D + H)),
-        # Char Right (-X, viewer's left)
         (np.array([[x0, y1, z0], [x0, y1, z1], [x0, y0, z1], [x0, y0, z0]], dtype=np.float64),
          (u, v + D, u + D, v + D + H)),
-        # Char Left (+X, viewer's right)
         (np.array([[x1, y1, z1], [x1, y1, z0], [x1, y0, z0], [x1, y0, z1]], dtype=np.float64),
          (u + D + W, v + D, u + D + W + D, v + D + H)),
-        # Top (+Y)
         (np.array([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], dtype=np.float64),
          (u + D, v, u + D + W, v + D)),
-        # Bottom (-Y)
         (np.array([[x0, y0, z1], [x1, y0, z1], [x1, y0, z0], [x0, y0, z0]], dtype=np.float64),
          (u + D + W, v, u + D + W + W, v + D)),
     ]
@@ -1092,8 +1077,8 @@ def render_3d_view(
     pose: str = "hero",
     cam_dist: float = 78.0,
     target_y: float = 16.0,
-    bg_top: Tuple[int, int, int] = (242, 238, 255),
-    bg_bot: Tuple[int, int, int] = (224, 228, 250),
+    bg_top: Tuple[int, int, int] = (244, 240, 255),
+    bg_bot: Tuple[int, int, int] = (226, 230, 252),
 ) -> Image.Image:
     tex = np.array(skin_img, dtype=np.uint8)
     arm_w = 3 if slim else 4
@@ -1146,7 +1131,7 @@ def render_3d_view(
         yy, xx = np.mgrid[0:height, 0:width]
         sx_c, sy_c = cx_img, height * 0.875
         d2 = ((xx - sx_c) / (width * 0.28)) ** 2 + ((yy - sy_c) / (height * 0.042)) ** 2
-        sh_mask = np.clip(1.0 - d2, 0.0, 1.0) ** 1.8 * 0.18
+        sh_mask = np.clip(1.0 - d2, 0.0, 1.0) ** 1.8 * 0.16
         color_buf *= (1.0 - sh_mask[:, :, None])
 
     center_w = np.array([0.0, target_y, 0.0])
@@ -1170,7 +1155,7 @@ def render_3d_view(
             normal = -normal
 
         ndotl = max(0.0, float(np.dot(normal, light_dir)))
-        shade = min(1.04, 0.79 + 0.24 * ndotl + 0.04 * max(0.0, float(normal[1])))
+        shade = min(1.04, 0.80 + 0.23 * ndotl + 0.04 * max(0.0, float(normal[1])))
 
         depth = -vc[:, 2]
         if np.any(depth <= 1.0):
@@ -1233,8 +1218,8 @@ def render_turnaround_sheet(skin_img: Image.Image, out_path: Path, slim: bool = 
         ("Front 3/4 (3D)", -28, -10, True, "hero", 78.0, 16.0),
         ("Front", 0, -5, True, "idle", 78.0, 16.0),
         ("Side (Star & Bun)", -90, -5, True, "idle", 78.0, 16.0),
-        ("Back", 180, -5, True, "idle", 78.0, 16.0),
-        ("Back 3/4 (Tail & Hair)", 150, -10, True, "hero", 78.0, 16.0),
+        ("Back (No Tail)", 180, -5, True, "idle", 78.0, 16.0),
+        ("Back 3/4 (Hair & Bow)", 150, -10, True, "hero", 78.0, 16.0),
         ("Head 3D Close-Up", -24, -12, True, "idle", 34.0, 26.8),
     ]
     cw, ch = 300, 400
@@ -1279,7 +1264,7 @@ def render_turnaround_sheet(skin_img: Image.Image, out_path: Path, slim: bool = 
         )
         sheet.paste(panel, (x, y))
         draw.rectangle([x, y, x + cw - 1, y + ch - 1], outline=(120, 114, 185), width=2)
-        draw.rectangle([x + 8, y + 8, x + 188, y + 34], fill=(32, 29, 64))
+        draw.rectangle([x + 8, y + 8, x + 196, y + 34], fill=(32, 29, 64))
         draw.text((x + 16, y + 12), label, fill=(238, 236, 255), font=font_label)
 
     sheet.save(out_path)
